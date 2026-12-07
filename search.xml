@@ -604,6 +604,56 @@
       </categories>
   </entry>
   <entry>
+    <title>迁移 Microsoft Authenticator 的 2FA 密钥到第三方密码管理器</title>
+    <url>/2026/02/16/bitwarden-Microsoft/</url>
+    <content><![CDATA[<h2 id="准备工作"><a href="#准备工作" class="headerlink" title="准备工作"></a>准备工作</h2><ol>
+<li>安卓手机（无需Root，有root更好）</li>
+<li>mt管理器</li>
+<li>Microsoft Authenticator安装包</li>
+<li>电脑：DB Browser for SQLite（<a href="https://sqlitebrowser.org/dl/">下载地址：https://sqlitebrowser.org/dl/</a>）</li>
+<li>支持2FA的第三方密码管理器，如bitwarden（推荐使用<a href="https://github.com/AChep/keyguard-app">keyguard客户端</a>）</li>
+</ol>
+<h2 id="教程开始"><a href="#教程开始" class="headerlink" title="教程开始"></a>教程开始</h2><h3 id="访问-Authenticator-私有目录"><a href="#访问-Authenticator-私有目录" class="headerlink" title="访问 Authenticator 私有目录"></a>访问 Authenticator 私有目录</h3><h4 id="无root的额外操作（有root的可以直接跳过）"><a href="#无root的额外操作（有root的可以直接跳过）" class="headerlink" title="无root的额外操作（有root的可以直接跳过）"></a>无root的额外操作（有root的可以直接跳过）</h4><ol>
+<li>打开<code>MT管理器</code></li>
+<li>找到Microsoft Authenticator的安装包</li>
+<li>点击安装包→ 选择<code>功能</code>→ <code>注入文件提供器</code>→ 确定</li>
+<li>注入完成后，mt管理器就能像 Root 一样直接访问</li>
+<li>安装已注入文件提供器的安装包，并登录Microsoft账号（在此应用内登录Microsoft会自动开启两步验证）</li>
+<li>打开<code>MT管理器</code></li>
+<li>点击左上角的图标，展开侧边栏，再点击侧边栏右上角的三个点，选择<code>添加本地存储</code><br><img src="https://cdn.jsdelivr.net/gh/Chengeeker/picgo/img/20260216230106071.jpg"></li>
+<li>点击左上角的图标，在侧边栏选择<code>com.azure.authenticator</code><br><img src="https://cdn.jsdelivr.net/gh/Chengeeker/picgo/img/20260216230257594.jpg"></li>
+<li>点击屏幕下方的<code>使用此文件夹</code></li>
+<li>然后我们就可以在mt管理器的侧边栏访问Authenticator的私有目录了，然后进入名字叫<code>data</code>的文件夹（注意不是进android-data），在文件夹内找到名为<code>databases</code>的文件夹，打开<br><img src="https://cdn.jsdelivr.net/gh/Chengeeker/picgo/img/20260216230558046.jpg"></li>
+</ol>
+<h4 id="访问-Authenticator-私有目录（已root）"><a href="#访问-Authenticator-私有目录（已root）" class="headerlink" title="访问 Authenticator 私有目录（已root）"></a>访问 Authenticator 私有目录（已root）</h4><ol>
+<li>在应用内登录Microsoft账号（在此应用内登录Microsoft会自动开启两步验证）</li>
+<li>打开mt管理器，直接在mt管理器内跳转到<code>/data/data/com.azure.authenticator/databases/</code></li>
+</ol>
+<h3 id="提取密钥文件"><a href="#提取密钥文件" class="headerlink" title="提取密钥文件"></a>提取密钥文件</h3><ol>
+<li>我们在<code>databases</code>内复制以下3个文件到手机存储，再传到电脑：<code>PhoneFactor</code>、<code>PhoneFactor-shm</code>、<code>PhoneFactor-wal</code>，<strong>必须三个一起复制，缺一不可</strong>。将这3个文件放在同一个文件夹里，<strong>不要分开</strong>。</li>
+<li>电脑打开 DB Browser for SQLite</li>
+<li>点击左上角 <code>打开数据库</code> → 选择你复制的<code>PhoneFactor</code>文件（记得把查找的文件名后缀改成<code>*所有文件</code>不然搜不到）<br><img src="https://img.infinitycm.top/file/20260216232642916.webp"></li>
+<li>打开数据库后点击<code>浏览数据</code><br><img src="https://img.infinitycm.top/file/20260216232943965.webp"></li>
+<li>你会看到这些关键字段： name &#x2F; username：账户名（如 <code>Microsoft/xxx@qq.com</code>）、oath_secret_key：<code>真正的 TOTP 密钥（Base64 格式）</code>。大部分微软账户是8位验证码，30秒刷新。保存好这些数据对应的值。</li>
+</ol>
+<h3 id="Base64转换Base32"><a href="#Base64转换Base32" class="headerlink" title="Base64转换Base32"></a>Base64转换Base32</h3><ol>
+<li>我们把<code>oath_secret_key</code>对应的值复制,访问这个转换网站将其转换成Base32，保存好转换后的值。</li>
+</ol>
+<p><a href="https://the-x.cn/encodings/Base64.aspx">网址：https://the-x.cn/encodings/Base64.aspx</a></p>
+<p><img src="https://img.infinitycm.top/file/20260207220746725.webp"></p>
+<h3 id="导入到第三方密码管理器中"><a href="#导入到第三方密码管理器中" class="headerlink" title="导入到第三方密码管理器中"></a>导入到第三方密码管理器中</h3><ol>
+<li>在第三方密码管理器的<code>验证器密钥(TOTP)</code>中输入otpauth:&#x2F;&#x2F;totp&#x2F;<code>name名称</code>:<code>username账号</code>?secret&#x3D;<code>转换后的Base32密钥</code>&amp;issuer&#x3D;Microsoft&amp;digits&#x3D;8&amp;period&#x3D;30，缺失的部分需要用刚刚保存的值一一补充。保存后即可看到8位数的密码</li>
+<li>核对第三方密码管理器显示的密码是否与Microsoft Authenticator显示的密码一致</li>
+</ol>
+]]></content>
+      <categories>
+        <category>Tutorials</category>
+      </categories>
+      <tags>
+        <tag>bitwarden</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>Review：一款现代化信息流客户端</title>
     <url>/2026/08/30/Review/</url>
     <content><![CDATA[<h1 id="Review：用-Flutter-打造一款现代化信息流客户端"><a href="#Review：用-Flutter-打造一款现代化信息流客户端" class="headerlink" title="Review：用 Flutter 打造一款现代化信息流客户端"></a>Review：用 Flutter 打造一款现代化信息流客户端</h1><p>最近完成了一款名为 <strong>Review</strong> 的 Android 客户端项目。</p>
@@ -861,56 +911,6 @@
       </categories>
   </entry>
   <entry>
-    <title>迁移 Microsoft Authenticator 的 2FA 密钥到第三方密码管理器</title>
-    <url>/2026/02/16/bitwarden-Microsoft/</url>
-    <content><![CDATA[<h2 id="准备工作"><a href="#准备工作" class="headerlink" title="准备工作"></a>准备工作</h2><ol>
-<li>安卓手机（无需Root，有root更好）</li>
-<li>mt管理器</li>
-<li>Microsoft Authenticator安装包</li>
-<li>电脑：DB Browser for SQLite（<a href="https://sqlitebrowser.org/dl/">下载地址：https://sqlitebrowser.org/dl/</a>）</li>
-<li>支持2FA的第三方密码管理器，如bitwarden（推荐使用<a href="https://github.com/AChep/keyguard-app">keyguard客户端</a>）</li>
-</ol>
-<h2 id="教程开始"><a href="#教程开始" class="headerlink" title="教程开始"></a>教程开始</h2><h3 id="访问-Authenticator-私有目录"><a href="#访问-Authenticator-私有目录" class="headerlink" title="访问 Authenticator 私有目录"></a>访问 Authenticator 私有目录</h3><h4 id="无root的额外操作（有root的可以直接跳过）"><a href="#无root的额外操作（有root的可以直接跳过）" class="headerlink" title="无root的额外操作（有root的可以直接跳过）"></a>无root的额外操作（有root的可以直接跳过）</h4><ol>
-<li>打开<code>MT管理器</code></li>
-<li>找到Microsoft Authenticator的安装包</li>
-<li>点击安装包→ 选择<code>功能</code>→ <code>注入文件提供器</code>→ 确定</li>
-<li>注入完成后，mt管理器就能像 Root 一样直接访问</li>
-<li>安装已注入文件提供器的安装包，并登录Microsoft账号（在此应用内登录Microsoft会自动开启两步验证）</li>
-<li>打开<code>MT管理器</code></li>
-<li>点击左上角的图标，展开侧边栏，再点击侧边栏右上角的三个点，选择<code>添加本地存储</code><br><img src="https://cdn.jsdelivr.net/gh/Chengeeker/picgo/img/20260216230106071.jpg"></li>
-<li>点击左上角的图标，在侧边栏选择<code>com.azure.authenticator</code><br><img src="https://cdn.jsdelivr.net/gh/Chengeeker/picgo/img/20260216230257594.jpg"></li>
-<li>点击屏幕下方的<code>使用此文件夹</code></li>
-<li>然后我们就可以在mt管理器的侧边栏访问Authenticator的私有目录了，然后进入名字叫<code>data</code>的文件夹（注意不是进android-data），在文件夹内找到名为<code>databases</code>的文件夹，打开<br><img src="https://cdn.jsdelivr.net/gh/Chengeeker/picgo/img/20260216230558046.jpg"></li>
-</ol>
-<h4 id="访问-Authenticator-私有目录（已root）"><a href="#访问-Authenticator-私有目录（已root）" class="headerlink" title="访问 Authenticator 私有目录（已root）"></a>访问 Authenticator 私有目录（已root）</h4><ol>
-<li>在应用内登录Microsoft账号（在此应用内登录Microsoft会自动开启两步验证）</li>
-<li>打开mt管理器，直接在mt管理器内跳转到<code>/data/data/com.azure.authenticator/databases/</code></li>
-</ol>
-<h3 id="提取密钥文件"><a href="#提取密钥文件" class="headerlink" title="提取密钥文件"></a>提取密钥文件</h3><ol>
-<li>我们在<code>databases</code>内复制以下3个文件到手机存储，再传到电脑：<code>PhoneFactor</code>、<code>PhoneFactor-shm</code>、<code>PhoneFactor-wal</code>，<strong>必须三个一起复制，缺一不可</strong>。将这3个文件放在同一个文件夹里，<strong>不要分开</strong>。</li>
-<li>电脑打开 DB Browser for SQLite</li>
-<li>点击左上角 <code>打开数据库</code> → 选择你复制的<code>PhoneFactor</code>文件（记得把查找的文件名后缀改成<code>*所有文件</code>不然搜不到）<br><img src="https://img.infinitycm.top/file/20260216232642916.webp"></li>
-<li>打开数据库后点击<code>浏览数据</code><br><img src="https://img.infinitycm.top/file/20260216232943965.webp"></li>
-<li>你会看到这些关键字段： name &#x2F; username：账户名（如 <code>Microsoft/xxx@qq.com</code>）、oath_secret_key：<code>真正的 TOTP 密钥（Base64 格式）</code>。大部分微软账户是8位验证码，30秒刷新。保存好这些数据对应的值。</li>
-</ol>
-<h3 id="Base64转换Base32"><a href="#Base64转换Base32" class="headerlink" title="Base64转换Base32"></a>Base64转换Base32</h3><ol>
-<li>我们把<code>oath_secret_key</code>对应的值复制,访问这个转换网站将其转换成Base32，保存好转换后的值。</li>
-</ol>
-<p><a href="https://the-x.cn/encodings/Base64.aspx">网址：https://the-x.cn/encodings/Base64.aspx</a></p>
-<p><img src="https://img.infinitycm.top/file/20260207220746725.webp"></p>
-<h3 id="导入到第三方密码管理器中"><a href="#导入到第三方密码管理器中" class="headerlink" title="导入到第三方密码管理器中"></a>导入到第三方密码管理器中</h3><ol>
-<li>在第三方密码管理器的<code>验证器密钥(TOTP)</code>中输入otpauth:&#x2F;&#x2F;totp&#x2F;<code>name名称</code>:<code>username账号</code>?secret&#x3D;<code>转换后的Base32密钥</code>&amp;issuer&#x3D;Microsoft&amp;digits&#x3D;8&amp;period&#x3D;30，缺失的部分需要用刚刚保存的值一一补充。保存后即可看到8位数的密码</li>
-<li>核对第三方密码管理器显示的密码是否与Microsoft Authenticator显示的密码一致</li>
-</ol>
-]]></content>
-      <categories>
-        <category>Tutorials</category>
-      </categories>
-      <tags>
-        <tag>bitwarden</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>cloudfare-bitwarden （qaz741wsd856）</title>
     <url>/2026/02/24/bitwarden-qaz741wsd856/</url>
     <content><![CDATA[<h2 id="准备工作"><a href="#准备工作" class="headerlink" title="准备工作"></a>准备工作</h2><ol>
@@ -952,7 +952,7 @@
 </tr>
 <tr>
 <td></td>
-<td>（例：<a href="mailto:&#x79;&#x6f;&#117;&#114;&#45;&#x6e;&#x61;&#x6d;&#x65;&#x40;&#x65;&#x78;&#x61;&#109;&#112;&#108;&#x65;&#x2e;&#x63;&#111;&#109;">&#x79;&#x6f;&#117;&#114;&#45;&#x6e;&#x61;&#x6d;&#x65;&#x40;&#x65;&#x78;&#x61;&#109;&#112;&#108;&#x65;&#x2e;&#x63;&#111;&#109;</a>,*@xxx.com）</td>
+<td>（例：<a href="mailto:&#121;&#111;&#117;&#114;&#x2d;&#110;&#x61;&#109;&#x65;&#x40;&#x65;&#x78;&#97;&#x6d;&#112;&#108;&#x65;&#46;&#99;&#111;&#109;">&#121;&#111;&#117;&#114;&#x2d;&#110;&#x61;&#109;&#x65;&#x40;&#x65;&#x78;&#97;&#x6d;&#112;&#108;&#x65;&#46;&#99;&#111;&#109;</a>,*@xxx.com）</td>
 </tr>
 <tr>
 <td>JWT_SECRET</td>
@@ -1122,6 +1122,60 @@
       </tags>
   </entry>
   <entry>
+    <title>clash</title>
+    <url>/2024/12/05/clash/</url>
+    <content><![CDATA[<h2 id="Clash-Meta-for-Android"><a href="#Clash-Meta-for-Android" class="headerlink" title="Clash Meta for Android"></a>Clash Meta for Android</h2><p>A Graphical user interface of <a href="https://github.com/MetaCubeX/Clash.Meta">Clash.Meta</a> for Android</p>
+<h3 id="Feature"><a href="#Feature" class="headerlink" title="Feature"></a>Feature</h3><p>Feature of <a href="https://github.com/MetaCubeX/Clash.Meta">Clash.Meta</a></p>
+<h3 id="Requirement"><a href="#Requirement" class="headerlink" title="Requirement"></a>Requirement</h3><ul>
+<li>Android 5.0+ (minimum)</li>
+<li>Android 7.0+ (recommend)</li>
+<li><code>armeabi-v7a</code> , <code>arm64-v8a</code>, <code>x86</code> or <code>x86_64</code> Architecture</li>
+</ul>
+<h3 id="Github"><a href="#Github" class="headerlink" title="Github"></a>Github</h3><p><a href="https://github.com/MetaCubeX/ClashMetaForAndroid">https://github.com/MetaCubeX/ClashMetaForAndroid</a></p>
+<h3 id="Releases"><a href="#Releases" class="headerlink" title="Releases"></a>Releases</h3><p><a href="https://github.com/MetaCubeX/ClashMetaForAndroid/releases">https://github.com/MetaCubeX/ClashMetaForAndroid/releases</a></p>
+<h2 id="Clash-verge-rev"><a href="#Clash-verge-rev" class="headerlink" title="Clash-verge-rev"></a>Clash-verge-rev</h2><h4 id="基于-Tauri-的-Clash-Meta-GUI"><a href="#基于-Tauri-的-Clash-Meta-GUI" class="headerlink" title="基于 Tauri 的 Clash Meta GUI"></a>基于 <a href="https://github.com/tauri-apps/tauri">Tauri</a> 的 Clash Meta GUI</h4><h3 id="特性"><a href="#特性" class="headerlink" title="特性"></a><a href="https://www.clashverge.dev/#_1">特性</a></h3><ul>
+<li>内置<a href="https://github.com/MetaCubeX/mihomo">Clash.Meta(mihomo)</a>内核，并支持切换 <code>Alpha</code> 版本内核。</li>
+<li>简洁美观的用户界面，支持自定义主题颜色、代理组&#x2F;托盘图标以及 <code>CSS Injection</code>。</li>
+<li>配置文件管理和增强（Merge 和 Script），配置文件语法提示。</li>
+<li>系统代理和守卫、<code>TUN</code> 模式。</li>
+</ul>
+<h3 id="Github-1"><a href="#Github-1" class="headerlink" title="Github"></a>Github</h3><p><a href="https://github.com/clash-verge-rev/clash-verge-rev">https://github.com/clash-verge-rev/clash-verge-rev</a></p>
+<h3 id="Releases-1"><a href="#Releases-1" class="headerlink" title="Releases"></a>Releases</h3><p><a href="https://github.com/clash-verge-rev/clash-verge-rev/releases">https://github.com/clash-verge-rev/clash-verge-rev/releases</a></p>
+<h4 id="我应该下载哪个版本？"><a href="#我应该下载哪个版本？" class="headerlink" title="我应该下载哪个版本？"></a>我应该下载哪个版本？</h4><h5 id="MacOS-提示文件损坏或开发者无法验证请查看下面FAQ"><a href="#MacOS-提示文件损坏或开发者无法验证请查看下面FAQ" class="headerlink" title="MacOS (提示文件损坏或开发者无法验证请查看下面FAQ)"></a>MacOS (提示文件损坏或开发者无法验证请查看下面FAQ)</h5><ul>
+<li>MacOS intel芯片: x64.dmg</li>
+<li>MacOS apple M芯片: aarch64.dmg</li>
+</ul>
+<h5 id="Linux"><a href="#Linux" class="headerlink" title="Linux"></a>Linux</h5><ul>
+<li>Linux 64位: amd64.deb&#x2F;amd64.rpm</li>
+<li>Linux 32位: i386.deb&#x2F;i386.rpm</li>
+<li>Linux arm64架构: arm64.deb&#x2F;aarch64.rpm</li>
+<li>Linux armv7架构: armhf.deb&#x2F;armhfp.rpm</li>
+</ul>
+<h5 id="Windows-Win7-用户请查看下面FAQ中的解决方案"><a href="#Windows-Win7-用户请查看下面FAQ中的解决方案" class="headerlink" title="Windows (Win7 用户请查看下面FAQ中的解决方案)"></a>Windows (Win7 用户请查看下面FAQ中的解决方案)</h5><h6 id="正常版本-推荐"><a href="#正常版本-推荐" class="headerlink" title="正常版本(推荐)"></a>正常版本(推荐)</h6><ul>
+<li>64位: x64-setup.exe</li>
+<li>32位: x86-setup.exe</li>
+<li>arm64架构: arm64-setup.exe</li>
+</ul>
+<h6 id="便携版-不推荐使用，无法自动更新"><a href="#便携版-不推荐使用，无法自动更新" class="headerlink" title="便携版(不推荐使用，无法自动更新)"></a>便携版(不推荐使用，无法自动更新)</h6><ul>
+<li>64位: x64_portable.zip</li>
+<li>32位: x86_portable.zip</li>
+<li>arm64架构: arm64_portable.zip</li>
+</ul>
+<h6 id="内置Webview2版-体积较大，仅在企业版系统或Win7无法安装webview2时使用"><a href="#内置Webview2版-体积较大，仅在企业版系统或Win7无法安装webview2时使用" class="headerlink" title="内置Webview2版(体积较大，仅在企业版系统或Win7无法安装webview2时使用)"></a>内置Webview2版(体积较大，仅在企业版系统或Win7无法安装webview2时使用)</h6><ul>
+<li>64位: x64_fixed_webview2-setup.exe</li>
+<li>32位: x86_fixed_webview2-setup.exe</li>
+<li>arm64架构: arm64_fixed_webview2-setup.exe</li>
+</ul>
+<h2 id="补充-Flclash"><a href="#补充-Flclash" class="headerlink" title="(补充)Flclash"></a>(补充)Flclash</h2><p><a href="https://chengeeker.github.io/2025/05/13/flclash/index.html">详情可点击链接查看</a></p>
+]]></content>
+      <categories>
+        <category>Software</category>
+      </categories>
+      <tags>
+        <tag>clash</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>用cloudfare搭建自己的免费机场-cfnew</title>
     <url>/2026/02/28/cloudfare%E6%9C%BA%E5%9C%BA-cfnew/</url>
     <content><![CDATA[<h4 id="项目地址：https-github-com-byJoey-cfnew"><a href="#项目地址：https-github-com-byJoey-cfnew" class="headerlink" title="项目地址：https://github.com/byJoey/cfnew"></a>项目地址：<a href="https://github.com/byJoey/cfnew">https://github.com/byJoey/cfnew</a></h4><h4 id="视频教程：https-www-youtube-com-watch-v-yg0jTNMUFRY-t-686s"><a href="#视频教程：https-www-youtube-com-watch-v-yg0jTNMUFRY-t-686s" class="headerlink" title="视频教程：https://www.youtube.com/watch?v=yg0jTNMUFRY&amp;t=686s"></a>视频教程：<a href="https://www.youtube.com/watch?v=yg0jTNMUFRY&t=686s">https://www.youtube.com/watch?v=yg0jTNMUFRY&amp;t=686s</a></h4><h2 id="第一步，搭建-cloudfare-workers-pages-项目"><a href="#第一步，搭建-cloudfare-workers-pages-项目" class="headerlink" title="第一步，搭建 cloudfare workers&#x2F;pages 项目"></a>第一步，搭建 cloudfare workers&#x2F;pages 项目</h2><h3 id="Pages-教程（可不用自定义域名）"><a href="#Pages-教程（可不用自定义域名）" class="headerlink" title="Pages 教程（可不用自定义域名）"></a>Pages 教程（可不用自定义域名）</h3><details>
@@ -1215,177 +1269,6 @@
       <tags>
         <tag>cloudfare</tag>
         <tag>机场</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>clash</title>
-    <url>/2024/12/05/clash/</url>
-    <content><![CDATA[<h2 id="Clash-Meta-for-Android"><a href="#Clash-Meta-for-Android" class="headerlink" title="Clash Meta for Android"></a>Clash Meta for Android</h2><p>A Graphical user interface of <a href="https://github.com/MetaCubeX/Clash.Meta">Clash.Meta</a> for Android</p>
-<h3 id="Feature"><a href="#Feature" class="headerlink" title="Feature"></a>Feature</h3><p>Feature of <a href="https://github.com/MetaCubeX/Clash.Meta">Clash.Meta</a></p>
-<h3 id="Requirement"><a href="#Requirement" class="headerlink" title="Requirement"></a>Requirement</h3><ul>
-<li>Android 5.0+ (minimum)</li>
-<li>Android 7.0+ (recommend)</li>
-<li><code>armeabi-v7a</code> , <code>arm64-v8a</code>, <code>x86</code> or <code>x86_64</code> Architecture</li>
-</ul>
-<h3 id="Github"><a href="#Github" class="headerlink" title="Github"></a>Github</h3><p><a href="https://github.com/MetaCubeX/ClashMetaForAndroid">https://github.com/MetaCubeX/ClashMetaForAndroid</a></p>
-<h3 id="Releases"><a href="#Releases" class="headerlink" title="Releases"></a>Releases</h3><p><a href="https://github.com/MetaCubeX/ClashMetaForAndroid/releases">https://github.com/MetaCubeX/ClashMetaForAndroid/releases</a></p>
-<h2 id="Clash-verge-rev"><a href="#Clash-verge-rev" class="headerlink" title="Clash-verge-rev"></a>Clash-verge-rev</h2><h4 id="基于-Tauri-的-Clash-Meta-GUI"><a href="#基于-Tauri-的-Clash-Meta-GUI" class="headerlink" title="基于 Tauri 的 Clash Meta GUI"></a>基于 <a href="https://github.com/tauri-apps/tauri">Tauri</a> 的 Clash Meta GUI</h4><h3 id="特性"><a href="#特性" class="headerlink" title="特性"></a><a href="https://www.clashverge.dev/#_1">特性</a></h3><ul>
-<li>内置<a href="https://github.com/MetaCubeX/mihomo">Clash.Meta(mihomo)</a>内核，并支持切换 <code>Alpha</code> 版本内核。</li>
-<li>简洁美观的用户界面，支持自定义主题颜色、代理组&#x2F;托盘图标以及 <code>CSS Injection</code>。</li>
-<li>配置文件管理和增强（Merge 和 Script），配置文件语法提示。</li>
-<li>系统代理和守卫、<code>TUN</code> 模式。</li>
-</ul>
-<h3 id="Github-1"><a href="#Github-1" class="headerlink" title="Github"></a>Github</h3><p><a href="https://github.com/clash-verge-rev/clash-verge-rev">https://github.com/clash-verge-rev/clash-verge-rev</a></p>
-<h3 id="Releases-1"><a href="#Releases-1" class="headerlink" title="Releases"></a>Releases</h3><p><a href="https://github.com/clash-verge-rev/clash-verge-rev/releases">https://github.com/clash-verge-rev/clash-verge-rev/releases</a></p>
-<h4 id="我应该下载哪个版本？"><a href="#我应该下载哪个版本？" class="headerlink" title="我应该下载哪个版本？"></a>我应该下载哪个版本？</h4><h5 id="MacOS-提示文件损坏或开发者无法验证请查看下面FAQ"><a href="#MacOS-提示文件损坏或开发者无法验证请查看下面FAQ" class="headerlink" title="MacOS (提示文件损坏或开发者无法验证请查看下面FAQ)"></a>MacOS (提示文件损坏或开发者无法验证请查看下面FAQ)</h5><ul>
-<li>MacOS intel芯片: x64.dmg</li>
-<li>MacOS apple M芯片: aarch64.dmg</li>
-</ul>
-<h5 id="Linux"><a href="#Linux" class="headerlink" title="Linux"></a>Linux</h5><ul>
-<li>Linux 64位: amd64.deb&#x2F;amd64.rpm</li>
-<li>Linux 32位: i386.deb&#x2F;i386.rpm</li>
-<li>Linux arm64架构: arm64.deb&#x2F;aarch64.rpm</li>
-<li>Linux armv7架构: armhf.deb&#x2F;armhfp.rpm</li>
-</ul>
-<h5 id="Windows-Win7-用户请查看下面FAQ中的解决方案"><a href="#Windows-Win7-用户请查看下面FAQ中的解决方案" class="headerlink" title="Windows (Win7 用户请查看下面FAQ中的解决方案)"></a>Windows (Win7 用户请查看下面FAQ中的解决方案)</h5><h6 id="正常版本-推荐"><a href="#正常版本-推荐" class="headerlink" title="正常版本(推荐)"></a>正常版本(推荐)</h6><ul>
-<li>64位: x64-setup.exe</li>
-<li>32位: x86-setup.exe</li>
-<li>arm64架构: arm64-setup.exe</li>
-</ul>
-<h6 id="便携版-不推荐使用，无法自动更新"><a href="#便携版-不推荐使用，无法自动更新" class="headerlink" title="便携版(不推荐使用，无法自动更新)"></a>便携版(不推荐使用，无法自动更新)</h6><ul>
-<li>64位: x64_portable.zip</li>
-<li>32位: x86_portable.zip</li>
-<li>arm64架构: arm64_portable.zip</li>
-</ul>
-<h6 id="内置Webview2版-体积较大，仅在企业版系统或Win7无法安装webview2时使用"><a href="#内置Webview2版-体积较大，仅在企业版系统或Win7无法安装webview2时使用" class="headerlink" title="内置Webview2版(体积较大，仅在企业版系统或Win7无法安装webview2时使用)"></a>内置Webview2版(体积较大，仅在企业版系统或Win7无法安装webview2时使用)</h6><ul>
-<li>64位: x64_fixed_webview2-setup.exe</li>
-<li>32位: x86_fixed_webview2-setup.exe</li>
-<li>arm64架构: arm64_fixed_webview2-setup.exe</li>
-</ul>
-<h2 id="补充-Flclash"><a href="#补充-Flclash" class="headerlink" title="(补充)Flclash"></a>(补充)Flclash</h2><p><a href="https://chengeeker.github.io/2025/05/13/flclash/index.html">详情可点击链接查看</a></p>
-]]></content>
-      <categories>
-        <category>Software</category>
-      </categories>
-      <tags>
-        <tag>clash</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>用 Cloudflare 搭建自己的节点管理面板-forkedgetunnel</title>
-    <url>/2026/11/15/cloudfare%E6%9C%BA%E5%9C%BA-forkedgetunnel/</url>
-    <content><![CDATA[<p>之前写过一篇 edgetunnel 的部署教程。后来我基于这个项目做了自己的修改，加入了管理面板、在线优选、本地测速入口和 Windows 部署工具，整理成了 forkedgetunnel。这篇文章介绍目前版本的功能和部署方法。</p>
-<h4 id="项目地址：https-github-com-Chengeeker-forkedgetunnel"><a href="#项目地址：https-github-com-Chengeeker-forkedgetunnel" class="headerlink" title="项目地址：https://github.com/Chengeeker/forkedgetunnel"></a>项目地址：<a href="https://github.com/Chengeeker/forkedgetunnel">https://github.com/Chengeeker/forkedgetunnel</a></h4><h4 id="上游项目：https-github-com-cmliu-edgetunnel"><a href="#上游项目：https-github-com-cmliu-edgetunnel" class="headerlink" title="上游项目：https://github.com/cmliu/edgetunnel"></a>上游项目：<a href="https://github.com/cmliu/edgetunnel">https://github.com/cmliu/edgetunnel</a></h4><blockquote>
-<p>本文按当前项目 README 整理，Cloudflare 界面可能更新，遇到菜单位置变化时以控制台和<a href="https://github.com/Chengeeker/forkedgetunnel">项目文档</a>为准。</p>
-</blockquote>
-<h2 id="💡-这个项目有什么功能"><a href="#💡-这个项目有什么功能" class="headerlink" title="💡 这个项目有什么功能"></a>💡 这个项目有什么功能</h2><ul>
-<li>Worker、登录页和管理面板放在同一个仓库中部署。</li>
-<li>支持 VLESS、Trojan、Shadowsocks 节点和订阅生成，可配置 ProxyIP 和链式代理。</li>
-<li>支持在线导入 IP、域名和网段，进行 HTTPS 初筛、批量测速和结果导入。</li>
-<li>Windows 可安装 CFData-WEB 本地优选工具，也可以通过本地 mihomo 控制接口测试节点延迟。</li>
-<li>可选的 VPN Gate 链式订阅默认关闭，适用于支持相应配置的 mihomo &#x2F; Clash Meta 客户端。</li>
-</ul>
-<p>网络表现会受到运营商、客户端、Cloudflare 和外部服务的影响，优选结果也会随时间变化。</p>
-<h2 id="⚙️-部署前准备"><a href="#⚙️-部署前准备" class="headerlink" title="⚙️ 部署前准备"></a>⚙️ 部署前准备</h2><p>准备好 Cloudflare 账号和 GitHub 账号，再将 <a href="https://github.com/Chengeeker/forkedgetunnel">forkedgetunnel</a> Fork 到自己的 GitHub。需要自定义域名的话，还要准备一个自己能管理 DNS 的域名。</p>
-<p>下面介绍 Pages 连接 GitHub 的方式。Windows 用户也可以直接看后面的“一键部署”。两种方式的 KV 配置不同，按各自步骤填写即可。</p>
-<h2 id="🛠-Pages-GitHub-部署"><a href="#🛠-Pages-GitHub-部署" class="headerlink" title="🛠 Pages + GitHub 部署"></a>🛠 Pages + GitHub 部署</h2><h3 id="1-获取账号-ID-和-KV-Token"><a href="#1-获取账号-ID-和-KV-Token" class="headerlink" title="1. 获取账号 ID 和 KV Token"></a>1. 获取账号 ID 和 KV Token</h3><ol>
-<li>打开 <a href="https://dash.cloudflare.com/">Cloudflare 控制台</a>，选择目标账号，在 <strong>Workers &amp; Pages → 账号详情</strong> 中复制 <strong>Account ID</strong>。不要复制域名的 Zone ID。</li>
-<li>在 <a href="https://dash.cloudflare.com/profile/api-tokens">API 令牌页面</a>创建令牌，选择目标账号，添加 <strong>Workers KV Storage → Edit（Workers KV 存储 → 编辑）</strong> 权限。</li>
-<li>创建后复制令牌完整值，后面要作为加密变量保存。令牌和管理员密码不要上传到 GitHub，也不要发给别人。</li>
-</ol>
-<p>新版界面的具体点击位置可参考 <a href="https://github.com/Chengeeker/forkedgetunnel#kv-api-token">README 的 Token 教程</a>。Token 需要属于 Pages 所在账号，并有该账号的 KV 权限。</p>
-<h3 id="2-创建-Pages-项目"><a href="#2-创建-Pages-项目" class="headerlink" title="2. 创建 Pages 项目"></a>2. 创建 Pages 项目</h3><ol>
-<li>在 <strong>Workers &amp; Pages</strong> 中创建 Pages 项目，选择连接 Git，授权并选择自己 Fork 的仓库。</li>
-<li>生产分支选 <code>main</code>，框架选 <code>None</code>，根目录使用仓库根目录。使用 V2 或更新的构建系统和 Node.js 20 及以上版本。</li>
-<li>构建设置填写：</li>
-</ol>
-<table>
-<thead>
-<tr>
-<th>项目</th>
-<th>填写内容</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>构建命令</td>
-<td><code>node scripts/prepare-pages.cjs</code></td>
-</tr>
-<tr>
-<td>构建输出目录</td>
-<td><code>dist</code></td>
-</tr>
-</tbody></table>
-<ol start="4">
-<li>在首次保存和部署之前，为生产环境添加下面四个变量：</li>
-</ol>
-<table>
-<thead>
-<tr>
-<th>变量名</th>
-<th>填写内容</th>
-<th>类型</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>ADMIN</code></td>
-<td>自己设置的后台密码</td>
-<td>建议加密</td>
-</tr>
-<tr>
-<td><code>CLOUDFLARE_ACCOUNT_ID</code></td>
-<td>前面复制的账号 ID</td>
-<td>普通文本</td>
-</tr>
-<tr>
-<td><code>CLOUDFLARE_API_TOKEN</code></td>
-<td>前面创建的 KV Token 完整值</td>
-<td>加密 &#x2F; Secret</td>
-</tr>
-<tr>
-<td><code>KV_NAMESPACE_NAME</code></td>
-<td>固定的存储名称，例如 <code>forkedgetunnel-myproject-production-KV</code></td>
-<td>普通文本</td>
-</tr>
-</tbody></table>
-<p>存储名称由自己填写，首次不需要提前创建。以后更新项目或更换域名时继续使用同一个名称。<strong>如果已经有需要保留的 KV 数据，用 <code>KV_NAMESPACE_ID</code> 填原命名空间 ID，替代 <code>KV_NAMESPACE_NAME</code>。</strong> 两者同时填写时 ID 优先。</p>
-<ol start="5">
-<li>检查完成后点击保存并部署，等待构建成功。程序会在首次通过鉴权读取后台配置时创建或复用 KV。已有原生 <code>KV</code> 绑定时优先使用原绑定。</li>
-<li>需要自定义域名时，在 Pages 项目的 <strong>自定义域</strong> 中添加，例如 <code>proxy.example.com</code>，按控制台提示配置 DNS，并等待证书生效。</li>
-<li>打开 <code>https://你的部署域名/admin</code>，输入 <code>ADMIN</code> 密码。修改一项设置并保存，重新打开页面，确认配置仍然存在。</li>
-</ol>
-<p>如果已有项目以前只填了 <code>ADMIN</code>，补齐上述账号 ID、Token 和存储名称或 ID 后，还需要触发一次新部署。不要把普通文本变量命名为 <code>KV</code> 来代替原生绑定。详细步骤见<a href="https://github.com/Chengeeker/forkedgetunnel#existing-pages-recovery">已有项目补救说明</a>。</p>
-<h2 id="🪟-Windows-一键部署"><a href="#🪟-Windows-一键部署" class="headerlink" title="🪟 Windows 一键部署"></a>🪟 Windows 一键部署</h2><ol>
-<li>下载 <a href="https://github.com/Chengeeker/forkedgetunnel/releases/download/pages-deploy-v1.0.1/Pages-Deploy-Windows.zip">Pages-Deploy-Windows.zip</a>，完整解压后双击 <code>redeploy-pages.cmd</code>。</li>
-<li>输入 <code>1</code> 创建新项目，输入 <code>2</code> 再次部署已有项目。项目名填写 Cloudflare 控制台中的名称，不带网址。</li>
-<li>首次使用按提示填写账号 ID 和部署 Token。初次创建需要 <strong>Cloudflare Pages 编辑</strong>和 <strong>Workers KV Storage 编辑</strong>权限，并按提示填写 GitHub 仓库、分支和后台密码。GitHub 仓库需要提前在 Cloudflare 完成授权。</li>
-<li>初次部署会创建或复用 KV 并添加原生绑定。再次部署时脚本备份配置、保留原 KV，解除自定义域名关联后删除并重建项目，再恢复域名。检查屏幕显示的目标后，在最后一步直接回车确认。</li>
-</ol>
-<blockquote>
-<p>再次部署期间服务会中断，旧部署历史和部署挂钩不会保留，域名证书可能需要等待。不要提前手动删除原项目或 KV。已有加密变量无法从 Cloudflare 读回，需要提供原值或使用本机已保存的备份。</p>
-</blockquote>
-<p>脚本说明、权限和中断恢复方法见 <a href="https://github.com/Chengeeker/forkedgetunnel/blob/main/docs/pages-redeploy.md">Windows 部署教程</a>。</p>
-<h2 id="🔑-首次使用和订阅"><a href="#🔑-首次使用和订阅" class="headerlink" title="🔑 首次使用和订阅"></a>🔑 首次使用和订阅</h2><p>进入 <code>/admin</code> 后检查协议、传输方式和订阅设置，再通过“获取节点链接”复制适合客户端的订阅。保存设置后，还要在客户端更新订阅。</p>
-<p>需要使用自己整理的地址时，将优选订阅模式切换为 <strong>自定义订阅（支持汇聚订阅）</strong>，检查“自定义优选地址”并保存。随机优选模式不会按这份自定义列表下发节点。客户端也需要支持你选择的协议、传输方式和 ECH 等参数。</p>
-<p>订阅转换可能使用外部转换服务，节点连接参数会交给该服务处理，使用前请确认来源可信。</p>
-<h2 id="🚀-优选-IP-和域名"><a href="#🚀-优选-IP-和域名" class="headerlink" title="🚀 优选 IP 和域名"></a>🚀 优选 IP 和域名</h2><h3 id="在线优选"><a href="#在线优选" class="headerlink" title="在线优选"></a>在线优选</h3><p>在管理面板打开“在线优选 IP”，选择“自定义 IP &#x2F; 域名”，每行输入一个地址，例如 <code>example.com:443#备注</code>。也支持 IP、CIDR 和地址区间。点击 <strong>HTTPS 初筛</strong>，再对结果执行 <strong>一键测速</strong>，勾选需要的结果并点击 <strong>导入到优选列表</strong>。</p>
-<p>导入后还需要在管理面板检查列表、选择自定义订阅模式并保存，然后在客户端更新订阅。在线服务测得的数值反映当时的测试路径，不能直接等同于实际代理连接的速度和稳定性。</p>
-<h3 id="Windows-本地优选"><a href="#Windows-本地优选" class="headerlink" title="Windows 本地优选"></a>Windows 本地优选</h3><p>下载 <a href="https://github.com/Chengeeker/forkedgetunnel/releases/download/local-cfdata-v1.0.0/CFData-Local-Windows-1.0.0.zip">CFData 本地优选包</a>，解压并运行 <code>install.cmd</code>。安装后可以从面板的“本地优选IP”入口打开本机页面。完成测速后，将结果<strong>手动复制</strong>到面板中的自定义优选地址，保存并更新订阅。</p>
-<p>项目还提供“本地 Clash 实测”，需要本机运行 mihomo 并配置 external-controller 接口及允许的网页来源。它用于检测节点延迟，与在线下载测速是不同的测试。不要将本机控制接口开放到公网。</p>
-<h2 id="❓常见问题"><a href="#❓常见问题" class="headerlink" title="❓常见问题"></a>❓常见问题</h2><p><strong>首页显示 404</strong>：未设置 <code>URL</code> 时属于预期行为，后台入口是 <code>/admin</code>。</p>
-<p><strong>提示没有配置持久化存储</strong>：检查生产环境是否配置了原生 <code>KV</code>，或者手动部署所需的账号 ID、加密 Token、存储名称 &#x2F; ID 是否齐全。补充变量后需要新部署。</p>
-<p><strong>保存失败或出现 503</strong>：查看错误文字，核对 Token 权限、账号和有效期。不要为了排错删除原 KV，避免丢失配置。</p>
-<p><strong>优选结果已导入但订阅没有变化</strong>：确认切换到自定义订阅模式、保存设置，并在客户端更新订阅。</p>
-<p><strong>收到 CPU 超限通知</strong>：Cloudflare 免费套餐对单次 Worker 调用有 CPU 时间限制。检查项目的 Functions Metrics 和日志，区分 CPU 超限、请求数量和其他错误。项目优化可以减少部分开销，实际效果仍取决于请求和使用情况。<a href="https://developers.cloudflare.com/workers/platform/limits/#cpu-time">Cloudflare 限制说明</a></p>
-<h2 id="📌-更新和项目来源"><a href="#📌-更新和项目来源" class="headerlink" title="📌 更新和项目来源"></a>📌 更新和项目来源</h2><p>Pages 连接的是自己的 GitHub 仓库。同步代码后，检查 Cloudflare 的新部署是否成功，再在客户端更新订阅。保留原来的 KV 名称或 ID，避免误用新的空存储。</p>
-<p>forkedgetunnel 基于 <a href="https://github.com/cmliu/edgetunnel">cmliu&#x2F;edgetunnel</a> 修改，Worker 与网页代码使用 GPL-2.0。功能说明、更新记录和许可证以 <a href="https://github.com/Chengeeker/forkedgetunnel">项目仓库</a>为准。</p>
-]]></content>
-      <categories>
-        <category>Tutorials</category>
-      </categories>
-      <tags>
-        <tag>cloudfare</tag>
-        <tag>机场</tag>
-        <tag>forkedgetunnel</tag>
       </tags>
   </entry>
   <entry>
@@ -1767,6 +1650,123 @@
       </tags>
   </entry>
   <entry>
+    <title>用 Cloudflare 搭建自己的节点管理面板-forkedgetunnel</title>
+    <url>/2026/11/15/cloudfare%E6%9C%BA%E5%9C%BA-forkedgetunnel/</url>
+    <content><![CDATA[<p>之前写过一篇 edgetunnel 的部署教程。后来我基于这个项目做了自己的修改，加入了管理面板、在线优选、本地测速入口和 Windows 部署工具，整理成了 forkedgetunnel。这篇文章介绍目前版本的功能和部署方法。</p>
+<h4 id="项目地址：https-github-com-Chengeeker-forkedgetunnel"><a href="#项目地址：https-github-com-Chengeeker-forkedgetunnel" class="headerlink" title="项目地址：https://github.com/Chengeeker/forkedgetunnel"></a>项目地址：<a href="https://github.com/Chengeeker/forkedgetunnel">https://github.com/Chengeeker/forkedgetunnel</a></h4><h4 id="上游项目：https-github-com-cmliu-edgetunnel"><a href="#上游项目：https-github-com-cmliu-edgetunnel" class="headerlink" title="上游项目：https://github.com/cmliu/edgetunnel"></a>上游项目：<a href="https://github.com/cmliu/edgetunnel">https://github.com/cmliu/edgetunnel</a></h4><blockquote>
+<p>本文按当前项目 README 整理，Cloudflare 界面可能更新，遇到菜单位置变化时以控制台和<a href="https://github.com/Chengeeker/forkedgetunnel">项目文档</a>为准。</p>
+</blockquote>
+<h2 id="💡-这个项目有什么功能"><a href="#💡-这个项目有什么功能" class="headerlink" title="💡 这个项目有什么功能"></a>💡 这个项目有什么功能</h2><ul>
+<li>Worker、登录页和管理面板放在同一个仓库中部署。</li>
+<li>支持 VLESS、Trojan、Shadowsocks 节点和订阅生成，可配置 ProxyIP 和链式代理。</li>
+<li>支持在线导入 IP、域名和网段，进行 HTTPS 初筛、批量测速和结果导入。</li>
+<li>Windows 可安装 CFData-WEB 本地优选工具，也可以通过本地 mihomo 控制接口测试节点延迟。</li>
+<li>可选的 VPN Gate 链式订阅默认关闭，适用于支持相应配置的 mihomo &#x2F; Clash Meta 客户端。</li>
+</ul>
+<p>网络表现会受到运营商、客户端、Cloudflare 和外部服务的影响，优选结果也会随时间变化。</p>
+<h2 id="⚙️-部署前准备"><a href="#⚙️-部署前准备" class="headerlink" title="⚙️ 部署前准备"></a>⚙️ 部署前准备</h2><p>准备好 Cloudflare 账号和 GitHub 账号，再将 <a href="https://github.com/Chengeeker/forkedgetunnel">forkedgetunnel</a> Fork 到自己的 GitHub。需要自定义域名的话，还要准备一个自己能管理 DNS 的域名。</p>
+<p>下面介绍 Pages 连接 GitHub 的方式。Windows 用户也可以直接看后面的“一键部署”。两种方式的 KV 配置不同，按各自步骤填写即可。</p>
+<h2 id="🛠-Pages-GitHub-部署"><a href="#🛠-Pages-GitHub-部署" class="headerlink" title="🛠 Pages + GitHub 部署"></a>🛠 Pages + GitHub 部署</h2><h3 id="1-获取账号-ID-和-KV-Token"><a href="#1-获取账号-ID-和-KV-Token" class="headerlink" title="1. 获取账号 ID 和 KV Token"></a>1. 获取账号 ID 和 KV Token</h3><ol>
+<li>打开 <a href="https://dash.cloudflare.com/">Cloudflare 控制台</a>，选择目标账号，在 <strong>Workers &amp; Pages → 账号详情</strong> 中复制 <strong>Account ID</strong>。不要复制域名的 Zone ID。</li>
+<li>在 <a href="https://dash.cloudflare.com/profile/api-tokens">API 令牌页面</a>创建令牌，选择目标账号，添加 <strong>Workers KV Storage → Edit（Workers KV 存储 → 编辑）</strong> 权限。</li>
+<li>创建后复制令牌完整值，后面要作为加密变量保存。令牌和管理员密码不要上传到 GitHub，也不要发给别人。</li>
+</ol>
+<p>新版界面的具体点击位置可参考 <a href="https://github.com/Chengeeker/forkedgetunnel#kv-api-token">README 的 Token 教程</a>。Token 需要属于 Pages 所在账号，并有该账号的 KV 权限。</p>
+<h3 id="2-创建-Pages-项目"><a href="#2-创建-Pages-项目" class="headerlink" title="2. 创建 Pages 项目"></a>2. 创建 Pages 项目</h3><ol>
+<li>在 <strong>Workers &amp; Pages</strong> 中创建 Pages 项目，选择连接 Git，授权并选择自己 Fork 的仓库。</li>
+<li>生产分支选 <code>main</code>，框架选 <code>None</code>，根目录使用仓库根目录。使用 V2 或更新的构建系统和 Node.js 20 及以上版本。</li>
+<li>构建设置填写：</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>填写内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>构建命令</td>
+<td><code>node scripts/prepare-pages.cjs</code></td>
+</tr>
+<tr>
+<td>构建输出目录</td>
+<td><code>dist</code></td>
+</tr>
+</tbody></table>
+<ol start="4">
+<li>在首次保存和部署之前，为生产环境添加下面四个变量：</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>变量名</th>
+<th>填写内容</th>
+<th>类型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ADMIN</code></td>
+<td>自己设置的后台密码</td>
+<td>建议加密</td>
+</tr>
+<tr>
+<td><code>CLOUDFLARE_ACCOUNT_ID</code></td>
+<td>前面复制的账号 ID</td>
+<td>普通文本</td>
+</tr>
+<tr>
+<td><code>CLOUDFLARE_API_TOKEN</code></td>
+<td>前面创建的 KV Token 完整值</td>
+<td>加密 &#x2F; Secret</td>
+</tr>
+<tr>
+<td><code>KV_NAMESPACE_NAME</code></td>
+<td>固定的存储名称，例如 <code>forkedgetunnel-myproject-production-KV</code></td>
+<td>普通文本</td>
+</tr>
+</tbody></table>
+<p>存储名称由自己填写，首次不需要提前创建。以后更新项目或更换域名时继续使用同一个名称。<strong>如果已经有需要保留的 KV 数据，用 <code>KV_NAMESPACE_ID</code> 填原命名空间 ID，替代 <code>KV_NAMESPACE_NAME</code>。</strong> 两者同时填写时 ID 优先。</p>
+<ol start="5">
+<li>检查完成后点击保存并部署，等待构建成功。程序会在首次通过鉴权读取后台配置时创建或复用 KV。已有原生 <code>KV</code> 绑定时优先使用原绑定。</li>
+<li>需要自定义域名时，在 Pages 项目的 <strong>自定义域</strong> 中添加，例如 <code>proxy.example.com</code>，按控制台提示配置 DNS，并等待证书生效。</li>
+<li>打开 <code>https://你的部署域名/admin</code>，输入 <code>ADMIN</code> 密码。修改一项设置并保存，重新打开页面，确认配置仍然存在。</li>
+</ol>
+<p>如果已有项目以前只填了 <code>ADMIN</code>，补齐上述账号 ID、Token 和存储名称或 ID 后，还需要触发一次新部署。不要把普通文本变量命名为 <code>KV</code> 来代替原生绑定。详细步骤见<a href="https://github.com/Chengeeker/forkedgetunnel#existing-pages-recovery">已有项目补救说明</a>。</p>
+<h2 id="🪟-Windows-一键部署"><a href="#🪟-Windows-一键部署" class="headerlink" title="🪟 Windows 一键部署"></a>🪟 Windows 一键部署</h2><ol>
+<li>下载 <a href="https://github.com/Chengeeker/forkedgetunnel/releases/download/pages-deploy-v1.0.1/Pages-Deploy-Windows.zip">Pages-Deploy-Windows.zip</a>，完整解压后双击 <code>redeploy-pages.cmd</code>。</li>
+<li>输入 <code>1</code> 创建新项目，输入 <code>2</code> 再次部署已有项目。项目名填写 Cloudflare 控制台中的名称，不带网址。</li>
+<li>首次使用按提示填写账号 ID 和部署 Token。初次创建需要 <strong>Cloudflare Pages 编辑</strong>和 <strong>Workers KV Storage 编辑</strong>权限，并按提示填写 GitHub 仓库、分支和后台密码。GitHub 仓库需要提前在 Cloudflare 完成授权。</li>
+<li>初次部署会创建或复用 KV 并添加原生绑定。再次部署时脚本备份配置、保留原 KV，解除自定义域名关联后删除并重建项目，再恢复域名。检查屏幕显示的目标后，在最后一步直接回车确认。</li>
+</ol>
+<blockquote>
+<p>再次部署期间服务会中断，旧部署历史和部署挂钩不会保留，域名证书可能需要等待。不要提前手动删除原项目或 KV。已有加密变量无法从 Cloudflare 读回，需要提供原值或使用本机已保存的备份。</p>
+</blockquote>
+<p>脚本说明、权限和中断恢复方法见 <a href="https://github.com/Chengeeker/forkedgetunnel/blob/main/docs/pages-redeploy.md">Windows 部署教程</a>。</p>
+<h2 id="🔑-首次使用和订阅"><a href="#🔑-首次使用和订阅" class="headerlink" title="🔑 首次使用和订阅"></a>🔑 首次使用和订阅</h2><p>进入 <code>/admin</code> 后检查协议、传输方式和订阅设置，再通过“获取节点链接”复制适合客户端的订阅。保存设置后，还要在客户端更新订阅。</p>
+<p>需要使用自己整理的地址时，将优选订阅模式切换为 <strong>自定义订阅（支持汇聚订阅）</strong>，检查“自定义优选地址”并保存。随机优选模式不会按这份自定义列表下发节点。客户端也需要支持你选择的协议、传输方式和 ECH 等参数。</p>
+<p>订阅转换可能使用外部转换服务，节点连接参数会交给该服务处理，使用前请确认来源可信。</p>
+<h2 id="🚀-优选-IP-和域名"><a href="#🚀-优选-IP-和域名" class="headerlink" title="🚀 优选 IP 和域名"></a>🚀 优选 IP 和域名</h2><h3 id="在线优选"><a href="#在线优选" class="headerlink" title="在线优选"></a>在线优选</h3><p>在管理面板打开“在线优选 IP”，选择“自定义 IP &#x2F; 域名”，每行输入一个地址，例如 <code>example.com:443#备注</code>。也支持 IP、CIDR 和地址区间。点击 <strong>HTTPS 初筛</strong>，再对结果执行 <strong>一键测速</strong>，勾选需要的结果并点击 <strong>导入到优选列表</strong>。</p>
+<p>导入后还需要在管理面板检查列表、选择自定义订阅模式并保存，然后在客户端更新订阅。在线服务测得的数值反映当时的测试路径，不能直接等同于实际代理连接的速度和稳定性。</p>
+<h3 id="Windows-本地优选"><a href="#Windows-本地优选" class="headerlink" title="Windows 本地优选"></a>Windows 本地优选</h3><p>下载 <a href="https://github.com/Chengeeker/forkedgetunnel/releases/download/local-cfdata-v1.0.0/CFData-Local-Windows-1.0.0.zip">CFData 本地优选包</a>，解压并运行 <code>install.cmd</code>。安装后可以从面板的“本地优选IP”入口打开本机页面。完成测速后，将结果<strong>手动复制</strong>到面板中的自定义优选地址，保存并更新订阅。</p>
+<p>项目还提供“本地 Clash 实测”，需要本机运行 mihomo 并配置 external-controller 接口及允许的网页来源。它用于检测节点延迟，与在线下载测速是不同的测试。不要将本机控制接口开放到公网。</p>
+<h2 id="❓常见问题"><a href="#❓常见问题" class="headerlink" title="❓常见问题"></a>❓常见问题</h2><p><strong>首页显示 404</strong>：未设置 <code>URL</code> 时属于预期行为，后台入口是 <code>/admin</code>。</p>
+<p><strong>提示没有配置持久化存储</strong>：检查生产环境是否配置了原生 <code>KV</code>，或者手动部署所需的账号 ID、加密 Token、存储名称 &#x2F; ID 是否齐全。补充变量后需要新部署。</p>
+<p><strong>保存失败或出现 503</strong>：查看错误文字，核对 Token 权限、账号和有效期。不要为了排错删除原 KV，避免丢失配置。</p>
+<p><strong>优选结果已导入但订阅没有变化</strong>：确认切换到自定义订阅模式、保存设置，并在客户端更新订阅。</p>
+<p><strong>收到 CPU 超限通知</strong>：Cloudflare 免费套餐对单次 Worker 调用有 CPU 时间限制。检查项目的 Functions Metrics 和日志，区分 CPU 超限、请求数量和其他错误。项目优化可以减少部分开销，实际效果仍取决于请求和使用情况。<a href="https://developers.cloudflare.com/workers/platform/limits/#cpu-time">Cloudflare 限制说明</a></p>
+<h2 id="📌-更新和项目来源"><a href="#📌-更新和项目来源" class="headerlink" title="📌 更新和项目来源"></a>📌 更新和项目来源</h2><p>Pages 连接的是自己的 GitHub 仓库。同步代码后，检查 Cloudflare 的新部署是否成功，再在客户端更新订阅。保留原来的 KV 名称或 ID，避免误用新的空存储。</p>
+<p>forkedgetunnel 基于 <a href="https://github.com/cmliu/edgetunnel">cmliu&#x2F;edgetunnel</a> 修改，Worker 与网页代码使用 GPL-2.0。功能说明、更新记录和许可证以 <a href="https://github.com/Chengeeker/forkedgetunnel">项目仓库</a>为准。</p>
+]]></content>
+      <categories>
+        <category>Tutorials</category>
+      </categories>
+      <tags>
+        <tag>cloudfare</tag>
+        <tag>机场</tag>
+        <tag>forkedgetunnel</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>Flclash</title>
     <url>/2025/05/13/flclash/</url>
     <content><![CDATA[<h2 id="FlClash"><a href="#FlClash" class="headerlink" title="FlClash"></a>FlClash</h2><p><a href="https://github.com/chen08209/FlClash">Github开源地址</a></p>
@@ -2045,6 +2045,7 @@
 </ul>
 <p>详情可前往<a href="https://github.com/BiliRoamingX/BiliRoamingX">模块作者的GitHub</a>进行查看</p>
 <p><a href="https://1814503113.share.123pan.cn/123pan/xEXZVv-G1EU3">123云盘下载链接</a></p>
+<p><a href="https://pan.quark.cn/s/1783c1252bcf">夸克网盘下载链接</a></p>
 <hr>
 <h3 id="微博weibo"><a href="#微博weibo" class="headerlink" title="微博weibo"></a>微博weibo</h3><p><em>微博猪手主要功能</em></p>
 <ul>
@@ -2053,8 +2054,7 @@
 </ul>
 <p>详情请前往微信公众号  <em><strong>Skyhand的猪手圈</strong></em>  进行查看</p>
 <p><a href="https://1814503113.share.123pan.cn/123pan/xEXZVv-w1EU3">123云盘下载链接</a></p>
-<hr>
-<h3 id="小红书"><a href="#小红书" class="headerlink" title="小红书"></a>小红书</h3><p><em>红薯猪手主要功能</em></p>
+<h2 id="夸克网盘下载链接"><a href="#夸克网盘下载链接" class="headerlink" title="夸克网盘下载链接"></a><a href="https://pan.quark.cn/s/4cee5ff12533">夸克网盘下载链接</a></h2><h3 id="小红书"><a href="#小红书" class="headerlink" title="小红书"></a>小红书</h3><p><em>红薯猪手主要功能</em></p>
 <ul>
 <li>净化广告</li>
 <li>功能拓展<br>……</li>
@@ -2169,7 +2169,8 @@
 <h3 id="关于社区-："><a href="#关于社区-：" class="headerlink" title="关于社区 ："></a>关于社区 ：</h3><p>1.目前主要在Q群营业，telegram辅助，公众号暂缓更新，QQ频道停止维护。需要加我的请前往QQ群。<a href="https://qm.qq.com/q/FzIFQuBnwG">点此快速加入。</a><br>2.telegram频道有且仅有一种进入方式：博客的私人频道邀请链接。<a href="https://t.me/+FA4BSZ0P0uQwZDI1">点此快速加入。</a><br>3.telegram会发布一些博客没有的内容（不适合在国内传播的），一般来说QQ群已经能满足85%的需求。<br>4.请遵循公告要求，<code>请勿把 博客 / QQ群 / telegram频道 里的内容进行任何形式的转发</code>，避免有不必要的麻烦。</p>
 <p>为方便上传&#x2F;下载tg的相关内容，现提供一个存放个人tg文件的123云盘地址。涉外敏感应用资源仅存tg，不存123云盘。</p>
 <p>（有些已经在123云盘里发过的还是在原来的地址，例如Xposed应用。这里存的是其他的）</p>
-<p><a href="https://www.123912.com/s/xEXZVv-DkfU3">https://www.123912.com/s/xEXZVv-DkfU3</a></p>
+<p><a href="https://www.123912.com/s/xEXZVv-DkfU3">123云盘链接</a></p>
+<p><a href="https://pan.quark.cn/s/e87e88ace90e">夸克网盘链接</a></p>
 <h3 id="关于应用-："><a href="#关于应用-：" class="headerlink" title="关于应用 ："></a>关于应用 ：</h3><p>1.博客内已收录的应用可以直接通过站内搜索直达网盘<br>2.博客内未收录的应用可以前往telegram频道内搜索<br>3.如果都没有可以去Q群问我，但不一定会提供<br>4.频道内分享的应用如果没有锁签名的话(如应用加固、云端校验签名等)，建议改用自己的签名，或者统一用<br><code>MT管理器(最推荐)</code>，<code>fpa</code>，<code>lspatch</code>，<code>元萝卜（免root核心破解）</code>。这样diy安装包会方便很多。有一些应用我已经用MT签名了，你们也可以自己选择原作者的签名或者自己签。</p>
 <h3 id="关于-RSS-订阅"><a href="#关于-RSS-订阅" class="headerlink" title="关于 RSS 订阅"></a>关于 RSS 订阅</h3><p>订阅源 1 :<br><a href="https://chengeeker.github.io/atom.xml">https://chengeeker.github.io/atom.xml</a><br>订阅源 2 :<br><a href="https://chengeeker.github.io/rss2.xml">https://chengeeker.github.io/rss2.xml</a><br>🌜推荐使用Read You进行RSS订阅🌛<br>✨推荐使用网页版获得完整体验✨<br><code>⚠️注意：RSS应用只能搜索到标题和描述，不一定支持搜索正文内容，建议搜索内容用网页版⚠️</code><br><code>⚠️注意：RSS应用要开启全文解析才能同步二次编辑的内容，否则建议重新导入或使用网页版⚠️</code></p>
 ]]></content>
@@ -2448,41 +2449,6 @@
       </categories>
   </entry>
   <entry>
-    <title>运用浏览器功能实现抢课自由</title>
-    <url>/2024/12/05/%E6%8A%A2%E8%AF%BE/</url>
-    <content><![CDATA[<h4 id="首先要声明一点，此方法和正常抢课方式一样，同样会受到教务系统那个服务器的限制，不包中！！！"><a href="#首先要声明一点，此方法和正常抢课方式一样，同样会受到教务系统那个服务器的限制，不包中！！！" class="headerlink" title="首先要声明一点，此方法和正常抢课方式一样，同样会受到教务系统那个服务器的限制，不包中！！！"></a><strong>首先要声明一点，此方法和正常抢课方式一样，同样会受到教务系统那个服务器的限制，不包中！！！</strong></h4><p>相信大家都没怎么见过选课系统能正常运行的，基本上就是在开抢前一秒，教务系统就登不进去了，页面也极其卡顿。要成功点击“选课”按钮，通常还要准点刷新一次网页，但这一刷一般就是一两分钟，等你重新进入选课界面，喜欢的课早已被抢光。</p>
-<p>下面就介绍一种方法，能够让“选课”按钮提前进入可点击的状态，让你在准时准点能够免刷新网页直接点击选课。</p>
-<p>因为写这篇文章的时候我的专业选修课抢课已经结束了，我也不可能拿实战给各位做演示，万一失败了不仅课没抢成demo也没得做那多尴尬。刚好还有一次公选课抢课准备开始，虽然不用抢全靠积分，但原理是一样的。我就拿公选课的抢课进行演示。</p>
-<h4 id="文末有注意事项，要看完"><a href="#文末有注意事项，要看完" class="headerlink" title="文末有注意事项，要看完"></a><strong>文末有注意事项，要看完</strong></h4><h6 id="我们以标记的创意插画课为例"><a href="#我们以标记的创意插画课为例" class="headerlink" title="我们以标记的创意插画课为例"></a>我们以标记的创意插画课为例</h6><p><img src="https://img.infinitycm.top/file/RbKvm.webp"></p>
-<h6 id="正常情况下，选课按钮是处于禁用状态的，如图所示"><a href="#正常情况下，选课按钮是处于禁用状态的，如图所示" class="headerlink" title="正常情况下，选课按钮是处于禁用状态的，如图所示"></a>正常情况下，选课按钮是处于禁用状态的，如图所示</h6><p><img src="https://img.infinitycm.top/file/Rb7GM.webp"></p>
-<h6 id="此时我们单击鼠标右键，进入网页的“检查”模式"><a href="#此时我们单击鼠标右键，进入网页的“检查”模式" class="headerlink" title="此时我们单击鼠标右键，进入网页的“检查”模式"></a>此时我们单击鼠标右键，进入网页的“检查”模式</h6><p>（一般的浏览器都有这个功能）</p>
-<p><img src="https://img.infinitycm.top/file/RbfDX.webp"></p>
-<h6 id="进入调试器后，点击调试器左上方的箭头进入选取状态"><a href="#进入调试器后，点击调试器左上方的箭头进入选取状态" class="headerlink" title="进入调试器后，点击调试器左上方的箭头进入选取状态"></a>进入调试器后，点击调试器左上方的箭头进入选取状态</h6><h6 id="然后点击你想选择的课程的“选课”按钮"><a href="#然后点击你想选择的课程的“选课”按钮" class="headerlink" title="然后点击你想选择的课程的“选课”按钮"></a>然后点击你想选择的课程的“选课”按钮</h6><h6 id="此时，调试器的会给选中的部分进行标记"><a href="#此时，调试器的会给选中的部分进行标记" class="headerlink" title="此时，调试器的会给选中的部分进行标记"></a>此时，调试器的会给选中的部分进行标记</h6><p>（如图，标记部分为整个button组件）</p>
-<p><img src="https://img.infinitycm.top/file/RbnAK.webp"></p>
-<h6 id="我们双击disable字段进入编辑模式"><a href="#我们双击disable字段进入编辑模式" class="headerlink" title="我们双击disable字段进入编辑模式"></a>我们双击disable字段进入编辑模式</h6><h6 id="并把图示字段删除"><a href="#并把图示字段删除" class="headerlink" title="并把图示字段删除"></a>并把图示字段删除</h6><p><img src="https://img.infinitycm.top/file/Rbp4j.webp"></p>
-<p><img src="https://img.infinitycm.top/file/RbuCA.webp"></p>
-<h6 id="此时我们退出检查模式回到主界面"><a href="#此时我们退出检查模式回到主界面" class="headerlink" title="此时我们退出检查模式回到主界面"></a>此时我们退出检查模式回到主界面</h6><h6 id="再次点击选课，此时“选课”按钮的禁用限制已被解除"><a href="#再次点击选课，此时“选课”按钮的禁用限制已被解除" class="headerlink" title="再次点击选课，此时“选课”按钮的禁用限制已被解除"></a>再次点击选课，此时“选课”按钮的禁用限制已被解除</h6><h6 id="在选课正式开始时，点击选课即可。"><a href="#在选课正式开始时，点击选课即可。" class="headerlink" title="在选课正式开始时，点击选课即可。"></a>在选课正式开始时，点击选课即可。</h6><p><img src="https://img.infinitycm.top/file/Rb5JP.webp"></p>
-<h4 id="注意事项："><a href="#注意事项：" class="headerlink" title="注意事项："></a><strong>注意事项：</strong></h4><ol>
-<li><p>解除禁用限制之后是无法立即选课的，没到时间点击选课会显示选课时间未到，所以卡好时间再选</p>
-</li>
-<li><p>进入选课系统不宜过早，过早进入选课系统会因为临近选课时间大量用户涌入服务器而导致自己的账号被挤出去要重新进，检查模式也保不住你一样会退出去，这个时候你再进选课系统可能就来不及了，<strong>建议提前1分30秒进入选课系统，进入选课系统后再按照上述内容进行操作</strong></p>
-</li>
-<li><p>此操作为修改网页前端数据，不涉及后端，因此修改效果在刷新页面便会失效。<strong>操作完之后别手贱点了刷新</strong>，到时候追悔莫及。</p>
-</li>
-<li><p>点击完选课之后它会加载个十几秒，这个时候你的数据就已经进到服务器了，耐心等待就行了，至于能不能选上就全看你的运气了，有些幸运儿的即便不用上述操作也能正常选课，有时候服务器抽风抽得太逆天了你也一样选不上。</p>
-</li>
-<li><p>本方法知道的人越多，竞争就越大，<strong>建议自己吃独食</strong>。有时候你只是想分享给你的好友，结果下一秒全学院的同学都知道了。</p>
-</li>
-</ol>
-]]></content>
-      <categories>
-        <category>Tutorials</category>
-      </categories>
-      <tags>
-        <tag>抢课</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>手机运行PC应用</title>
     <url>/2025/01/05/%E6%89%8B%E6%9C%BA%E7%94%A8pc%E5%BA%94%E7%94%A8/</url>
     <content><![CDATA[<p><strong>注意⚠️：</strong></p>
@@ -2663,6 +2629,41 @@
       </categories>
   </entry>
   <entry>
+    <title>运用浏览器功能实现抢课自由</title>
+    <url>/2024/12/05/%E6%8A%A2%E8%AF%BE/</url>
+    <content><![CDATA[<h4 id="首先要声明一点，此方法和正常抢课方式一样，同样会受到教务系统那个服务器的限制，不包中！！！"><a href="#首先要声明一点，此方法和正常抢课方式一样，同样会受到教务系统那个服务器的限制，不包中！！！" class="headerlink" title="首先要声明一点，此方法和正常抢课方式一样，同样会受到教务系统那个服务器的限制，不包中！！！"></a><strong>首先要声明一点，此方法和正常抢课方式一样，同样会受到教务系统那个服务器的限制，不包中！！！</strong></h4><p>相信大家都没怎么见过选课系统能正常运行的，基本上就是在开抢前一秒，教务系统就登不进去了，页面也极其卡顿。要成功点击“选课”按钮，通常还要准点刷新一次网页，但这一刷一般就是一两分钟，等你重新进入选课界面，喜欢的课早已被抢光。</p>
+<p>下面就介绍一种方法，能够让“选课”按钮提前进入可点击的状态，让你在准时准点能够免刷新网页直接点击选课。</p>
+<p>因为写这篇文章的时候我的专业选修课抢课已经结束了，我也不可能拿实战给各位做演示，万一失败了不仅课没抢成demo也没得做那多尴尬。刚好还有一次公选课抢课准备开始，虽然不用抢全靠积分，但原理是一样的。我就拿公选课的抢课进行演示。</p>
+<h4 id="文末有注意事项，要看完"><a href="#文末有注意事项，要看完" class="headerlink" title="文末有注意事项，要看完"></a><strong>文末有注意事项，要看完</strong></h4><h6 id="我们以标记的创意插画课为例"><a href="#我们以标记的创意插画课为例" class="headerlink" title="我们以标记的创意插画课为例"></a>我们以标记的创意插画课为例</h6><p><img src="https://img.infinitycm.top/file/RbKvm.webp"></p>
+<h6 id="正常情况下，选课按钮是处于禁用状态的，如图所示"><a href="#正常情况下，选课按钮是处于禁用状态的，如图所示" class="headerlink" title="正常情况下，选课按钮是处于禁用状态的，如图所示"></a>正常情况下，选课按钮是处于禁用状态的，如图所示</h6><p><img src="https://img.infinitycm.top/file/Rb7GM.webp"></p>
+<h6 id="此时我们单击鼠标右键，进入网页的“检查”模式"><a href="#此时我们单击鼠标右键，进入网页的“检查”模式" class="headerlink" title="此时我们单击鼠标右键，进入网页的“检查”模式"></a>此时我们单击鼠标右键，进入网页的“检查”模式</h6><p>（一般的浏览器都有这个功能）</p>
+<p><img src="https://img.infinitycm.top/file/RbfDX.webp"></p>
+<h6 id="进入调试器后，点击调试器左上方的箭头进入选取状态"><a href="#进入调试器后，点击调试器左上方的箭头进入选取状态" class="headerlink" title="进入调试器后，点击调试器左上方的箭头进入选取状态"></a>进入调试器后，点击调试器左上方的箭头进入选取状态</h6><h6 id="然后点击你想选择的课程的“选课”按钮"><a href="#然后点击你想选择的课程的“选课”按钮" class="headerlink" title="然后点击你想选择的课程的“选课”按钮"></a>然后点击你想选择的课程的“选课”按钮</h6><h6 id="此时，调试器的会给选中的部分进行标记"><a href="#此时，调试器的会给选中的部分进行标记" class="headerlink" title="此时，调试器的会给选中的部分进行标记"></a>此时，调试器的会给选中的部分进行标记</h6><p>（如图，标记部分为整个button组件）</p>
+<p><img src="https://img.infinitycm.top/file/RbnAK.webp"></p>
+<h6 id="我们双击disable字段进入编辑模式"><a href="#我们双击disable字段进入编辑模式" class="headerlink" title="我们双击disable字段进入编辑模式"></a>我们双击disable字段进入编辑模式</h6><h6 id="并把图示字段删除"><a href="#并把图示字段删除" class="headerlink" title="并把图示字段删除"></a>并把图示字段删除</h6><p><img src="https://img.infinitycm.top/file/Rbp4j.webp"></p>
+<p><img src="https://img.infinitycm.top/file/RbuCA.webp"></p>
+<h6 id="此时我们退出检查模式回到主界面"><a href="#此时我们退出检查模式回到主界面" class="headerlink" title="此时我们退出检查模式回到主界面"></a>此时我们退出检查模式回到主界面</h6><h6 id="再次点击选课，此时“选课”按钮的禁用限制已被解除"><a href="#再次点击选课，此时“选课”按钮的禁用限制已被解除" class="headerlink" title="再次点击选课，此时“选课”按钮的禁用限制已被解除"></a>再次点击选课，此时“选课”按钮的禁用限制已被解除</h6><h6 id="在选课正式开始时，点击选课即可。"><a href="#在选课正式开始时，点击选课即可。" class="headerlink" title="在选课正式开始时，点击选课即可。"></a>在选课正式开始时，点击选课即可。</h6><p><img src="https://img.infinitycm.top/file/Rb5JP.webp"></p>
+<h4 id="注意事项："><a href="#注意事项：" class="headerlink" title="注意事项："></a><strong>注意事项：</strong></h4><ol>
+<li><p>解除禁用限制之后是无法立即选课的，没到时间点击选课会显示选课时间未到，所以卡好时间再选</p>
+</li>
+<li><p>进入选课系统不宜过早，过早进入选课系统会因为临近选课时间大量用户涌入服务器而导致自己的账号被挤出去要重新进，检查模式也保不住你一样会退出去，这个时候你再进选课系统可能就来不及了，<strong>建议提前1分30秒进入选课系统，进入选课系统后再按照上述内容进行操作</strong></p>
+</li>
+<li><p>此操作为修改网页前端数据，不涉及后端，因此修改效果在刷新页面便会失效。<strong>操作完之后别手贱点了刷新</strong>，到时候追悔莫及。</p>
+</li>
+<li><p>点击完选课之后它会加载个十几秒，这个时候你的数据就已经进到服务器了，耐心等待就行了，至于能不能选上就全看你的运气了，有些幸运儿的即便不用上述操作也能正常选课，有时候服务器抽风抽得太逆天了你也一样选不上。</p>
+</li>
+<li><p>本方法知道的人越多，竞争就越大，<strong>建议自己吃独食</strong>。有时候你只是想分享给你的好友，结果下一秒全学院的同学都知道了。</p>
+</li>
+</ol>
+]]></content>
+      <categories>
+        <category>Tutorials</category>
+      </categories>
+      <tags>
+        <tag>抢课</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>机场推荐（实时更新）</title>
     <url>/2024/12/18/%E6%9C%BA%E5%9C%BA%E6%8E%A8%E8%8D%90/</url>
     <content><![CDATA[<h2 id="良心云机场"><a href="#良心云机场" class="headerlink" title="良心云机场"></a>良心云机场</h2><p><strong><em><a href="https://良心云.com/#/register?code=zV77tt9l">点击跳转良心云机场</a></em></strong></p>
@@ -2745,138 +2746,6 @@
       </categories>
       <tags>
         <tag>clash</tag>
-        <tag>机场</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>游戏站上线啦</title>
-    <url>/2025/12/22/%E6%B8%B8%E6%88%8F%E7%AB%99%E4%B8%8A%E7%BA%BF/</url>
-    <content><![CDATA[<p>历经一个星期的下载上传，我的123云盘游戏站终于建成了。</p>
-<p><a href="https://game.infinitycm.top/">游戏站链接：https://game.infinitycm.top</a></p>
-<p>大家可以按需自取，如果有错误的&#x2F;想收录但游戏站里没收录的都可以在QQ群里说，有条件的话我会一起加进去。</p>
-]]></content>
-      <categories>
-        <category>Tutorials</category>
-      </categories>
-      <tags>
-        <tag>game</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>联系方式</title>
-    <url>/2026/02/08/%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F/</url>
-    <content><![CDATA[<div class="flink"><div class="flink-name">友情链接</div><div class="flink-desc">那些人，那些事</div><div class="flink-list">
-      <div class="flink-list-item">
-        <a href="https:&#x2F;&#x2F;mygame123.pages.dev&#x2F;" title="虫鸣游戏小栈" target="_blank">
-          <div class="flink-item-icon">
-            <img class="no-lightbox" src="https:&#x2F;&#x2F;img.infinitycm.top&#x2F;file&#x2F;touxiang.webp" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="虫鸣游戏小栈" />
-          </div>
-          <div class="flink-item-name">虫鸣游戏小栈</div>
-          <div class="flink-item-desc" title="123云盘游戏资源.">123云盘游戏资源.</div>
-        </a>
-      </div>
-      <div class="flink-list-item">
-        <a href="https:&#x2F;&#x2F;hexo.io&#x2F;zh-tw&#x2F;" title="Hexo" target="_blank">
-          <div class="flink-item-icon">
-            <img class="no-lightbox" src="https:&#x2F;&#x2F;d33wubrfki0l68.cloudfront.net&#x2F;6657ba50e702d84afb32fe846bed54fba1a77add&#x2F;827ae&#x2F;logo.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="Hexo" />
-          </div>
-          <div class="flink-item-name">Hexo</div>
-          <div class="flink-item-desc" title="快速、简单且强大的网志框架">快速、简单且强大的网志框架</div>
-        </a>
-      </div></div><div class="flink-name">联系方式&#x2F;交流群组</div><div class="flink-desc">点击即可加入</div><div class="flink-list">
-      <div class="flink-list-item">
-        <a href="http:&#x2F;&#x2F;www.coolapk.com&#x2F;u&#x2F;29962131" title="不可能虫鸣" target="_blank">
-          <div class="flink-item-icon">
-            <img class="no-lightbox" src="https:&#x2F;&#x2F;img.infinitycm.top&#x2F;file&#x2F;20260208193355196.webp" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="不可能虫鸣" />
-          </div>
-          <div class="flink-item-name">不可能虫鸣</div>
-          <div class="flink-item-desc" title="分享美好科技生活">分享美好科技生活</div>
-        </a>
-      </div>
-      <div class="flink-list-item">
-        <a href="https:&#x2F;&#x2F;qm.qq.com&#x2F;q&#x2F;FzIFQuBnwG" title="虫鸣小栈" target="_blank">
-          <div class="flink-item-icon">
-            <img class="no-lightbox" src="https:&#x2F;&#x2F;img.infinitycm.top&#x2F;file&#x2F;20260208193448030.webp" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="虫鸣小栈" />
-          </div>
-          <div class="flink-item-name">虫鸣小栈</div>
-          <div class="flink-item-desc" title="轻松做自己">轻松做自己</div>
-        </a>
-      </div>
-      <div class="flink-list-item">
-        <a href="https:&#x2F;&#x2F;t.me&#x2F;+FA4BSZ0P0uQwZDI1" title="不可能虫鸣" target="_blank">
-          <div class="flink-item-icon">
-            <img class="no-lightbox" src="https:&#x2F;&#x2F;img.infinitycm.top&#x2F;file&#x2F;20260208193729810.webp" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="不可能虫鸣" />
-          </div>
-          <div class="flink-item-name">不可能虫鸣</div>
-          <div class="flink-item-desc" title="信息传递的新时代">信息传递的新时代</div>
-        </a>
-      </div></div><div class="flink-name">打赏通道</div><div class="flink-desc">暂时先用这个</div><div class="flink-list">
-      <div class="flink-list-item">
-        <a href="https:&#x2F;&#x2F;mp.weixin.qq.com&#x2F;s&#x2F;O5jzeMnp2JzfvNo2j1DMfg" title="不可能虫鸣" target="_blank">
-          <div class="flink-item-icon">
-            <img class="no-lightbox" src="https:&#x2F;&#x2F;img.infinitycm.top&#x2F;file&#x2F;20260209091750066.webp" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="不可能虫鸣" />
-          </div>
-          <div class="flink-item-name">不可能虫鸣</div>
-          <div class="flink-item-desc" title="公众号打赏">公众号打赏</div>
-        </a>
-      </div></div></div>
-
-]]></content>
-      <categories>
-        <category>公告</category>
-      </categories>
-      <tags>
-        <tag>公告</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>用ClawCloud Run搭建自己的免费机场（已失效）</title>
-    <url>/2026/03/22/%E7%88%AA%E4%BA%91%E6%9C%BA%E5%9C%BA/</url>
-    <content><![CDATA[<h2 id="爪云跑路了，服务器关闭，本贴作废，仅做纪念"><a href="#爪云跑路了，服务器关闭，本贴作废，仅做纪念" class="headerlink" title="爪云跑路了，服务器关闭，本贴作废，仅做纪念"></a>爪云跑路了，服务器关闭，本贴作废，仅做纪念</h2><h4 id="视频教程：https-www-youtube-com-watch-v-4BuQRBmyYJs-t-569s"><a href="#视频教程：https-www-youtube-com-watch-v-4BuQRBmyYJs-t-569s" class="headerlink" title="视频教程：https://www.youtube.com/watch?v=4BuQRBmyYJs&amp;t=569s"></a>视频教程：<a href="https://www.youtube.com/watch?v=4BuQRBmyYJs&t=569s">https://www.youtube.com/watch?v=4BuQRBmyYJs&amp;t=569s</a></h4><h4 id="前置补充"><a href="#前置补充" class="headerlink" title="前置补充"></a>前置补充</h4><p>clash类应用<code>不一定</code>支持这种订阅链接，因此在代理软件的选择上：</p>
-<ol>
-<li><p>Android端推荐使用<a href="https://github.com/MatsuriDayo/NekoBoxForAndroid">nekobox</a></p>
-</li>
-<li><p>Windows、Mac、Linux推荐使用<a href="https://github.com/2dust/v2rayN">v2RayN</a></p>
-</li>
-<li><p>如果嫌麻烦可以全部用<a href="https://karing.app/">Karing</a>（全平台通用）</p>
-</li>
-</ol>
-<h2 id="第一步，注册ClawCloud-Run账号"><a href="#第一步，注册ClawCloud-Run账号" class="headerlink" title="第一步，注册ClawCloud Run账号"></a>第一步，注册ClawCloud Run账号</h2><blockquote>
-<p>注意，最好要有一个注册满180天的GitHub账号（不然没有每月免费的5美元额度）</p>
-<p>如何查看GitHub注册天数？</p>
-<p>在浏览器地址栏输入：<a href="https://api.github.com/users/%E4%BD%A0%E7%9A%84%E7%94%A8%E6%88%B7%E5%90%8D">https://api.github.com/users/你的用户名</a></p>
-<p>找到返回 JSON 中的 created_at 字段，格式为 YYYY-MM-DDTHH:MM:SSZ（UTC 时间）</p>
-<p>用这个日期与今天日期计算天数差即可</p>
-</blockquote>
-<p>注册地址：<a href="https://run.claw.cloud/">https://run.claw.cloud/</a></p>
-<p>在页面左上角选择服务器的地址。（这里建议选US WEST，离国内近，而且人少一些，新加坡服务器人太多了）<br><img src="https://img.infinitycm.top/file/20260322223109079.webp"></p>
-<h2 id="第二步，部署项目"><a href="#第二步，部署项目" class="headerlink" title="第二步，部署项目"></a>第二步，部署项目</h2><h3 id="项目一（vless）"><a href="#项目一（vless）" class="headerlink" title="项目一（vless）"></a>项目一（vless）</h3><ol>
-<li>点击<code>App Launchpad</code>，点击右上角的<code>Create App</code>。</li>
-<li><code>Application Name</code>随便改，这是项目的名字。</li>
-<li><code>Image Name</code>改成<code>7techlife/seven</code>。</li>
-<li><code>Usage</code>把CPU和内存都拉到最小。（牺牲点稳定性优先保障流量）</li>
-<li>其他不动，点击<code>Deploy Application</code></li>
-<li>部署完成后进入项目，在<code>Overview</code>最下面点击Logs。（要等<code>Status</code>是<code>Active</code>再弄）</li>
-<li>在Logs界面可以选择复制单个节点链接导入代理软件，也可以复制聚合链接文本导入全部。</li>
-</ol>
-<h3 id="项目二（Hysteria2）"><a href="#项目二（Hysteria2）" class="headerlink" title="项目二（Hysteria2）"></a>项目二（Hysteria2）</h3><ol>
-<li>点击<code>App Launchpad</code>，点击右上角的<code>Create App</code>。</li>
-<li><code>Application Name</code>随便改，这是项目的名字。</li>
-<li><code>Image Name</code>改成<code>7techlife/sevenhy2</code>。</li>
-<li><code>Usage</code>把CPU和内存都拉到最小。（牺牲点稳定性优先保障流量）</li>
-<li><code>Network</code>的<code>Container Port</code>填写<code>7777</code>，开启<code>Public Access</code>，把后面链接的<code>https</code>前缀改选成<code>udp</code></li>
-<li><code>Advanced Configuration</code>的<code>Environment Variables</code>添加<code>password=自定义密码</code>，防止应用重启导致订阅链接更改。</li>
-<li>其他不动，点击<code>Deploy Application</code></li>
-<li>部署完成后进入项目，在<code>Overview</code>最下面点击Logs。（要等<code>Status</code>是<code>Active</code>再弄）</li>
-<li>在Logs界面复制提供的<code>链接模板</code>，导入代理软件。</li>
-<li>进入项目，在<code>Overview</code>最下面找到<code>Network</code>-<code>Public Address</code>（右边那个），复制下面的udp链接</li>
-<li>在代理软件里把这条订阅链接的<code>地址（或者叫服务器）</code>改成udp链接（并删掉<code>udp://</code>和原链接后面的<code>：端口号</code>），再把<code>端口号</code>设置成udp链接里的端口（不是7777的那个），点击保存即可。</li>
-</ol>
-]]></content>
-      <categories>
-        <category>Tutorials</category>
-      </categories>
-      <tags>
         <tag>机场</tag>
       </tags>
   </entry>
@@ -2969,6 +2838,138 @@
       <categories>
         <category>Software</category>
       </categories>
+  </entry>
+  <entry>
+    <title>游戏站上线啦</title>
+    <url>/2025/12/22/%E6%B8%B8%E6%88%8F%E7%AB%99%E4%B8%8A%E7%BA%BF/</url>
+    <content><![CDATA[<p>历经一个星期的下载上传，我的123云盘游戏站终于建成了。</p>
+<p><a href="https://game.infinitycm.top/">游戏站链接：https://game.infinitycm.top</a></p>
+<p>大家可以按需自取，如果有错误的&#x2F;想收录但游戏站里没收录的都可以在QQ群里说，有条件的话我会一起加进去。</p>
+]]></content>
+      <categories>
+        <category>Tutorials</category>
+      </categories>
+      <tags>
+        <tag>game</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>用ClawCloud Run搭建自己的免费机场（已失效）</title>
+    <url>/2026/03/22/%E7%88%AA%E4%BA%91%E6%9C%BA%E5%9C%BA/</url>
+    <content><![CDATA[<h2 id="爪云跑路了，服务器关闭，本贴作废，仅做纪念"><a href="#爪云跑路了，服务器关闭，本贴作废，仅做纪念" class="headerlink" title="爪云跑路了，服务器关闭，本贴作废，仅做纪念"></a>爪云跑路了，服务器关闭，本贴作废，仅做纪念</h2><h4 id="视频教程：https-www-youtube-com-watch-v-4BuQRBmyYJs-t-569s"><a href="#视频教程：https-www-youtube-com-watch-v-4BuQRBmyYJs-t-569s" class="headerlink" title="视频教程：https://www.youtube.com/watch?v=4BuQRBmyYJs&amp;t=569s"></a>视频教程：<a href="https://www.youtube.com/watch?v=4BuQRBmyYJs&t=569s">https://www.youtube.com/watch?v=4BuQRBmyYJs&amp;t=569s</a></h4><h4 id="前置补充"><a href="#前置补充" class="headerlink" title="前置补充"></a>前置补充</h4><p>clash类应用<code>不一定</code>支持这种订阅链接，因此在代理软件的选择上：</p>
+<ol>
+<li><p>Android端推荐使用<a href="https://github.com/MatsuriDayo/NekoBoxForAndroid">nekobox</a></p>
+</li>
+<li><p>Windows、Mac、Linux推荐使用<a href="https://github.com/2dust/v2rayN">v2RayN</a></p>
+</li>
+<li><p>如果嫌麻烦可以全部用<a href="https://karing.app/">Karing</a>（全平台通用）</p>
+</li>
+</ol>
+<h2 id="第一步，注册ClawCloud-Run账号"><a href="#第一步，注册ClawCloud-Run账号" class="headerlink" title="第一步，注册ClawCloud Run账号"></a>第一步，注册ClawCloud Run账号</h2><blockquote>
+<p>注意，最好要有一个注册满180天的GitHub账号（不然没有每月免费的5美元额度）</p>
+<p>如何查看GitHub注册天数？</p>
+<p>在浏览器地址栏输入：<a href="https://api.github.com/users/%E4%BD%A0%E7%9A%84%E7%94%A8%E6%88%B7%E5%90%8D">https://api.github.com/users/你的用户名</a></p>
+<p>找到返回 JSON 中的 created_at 字段，格式为 YYYY-MM-DDTHH:MM:SSZ（UTC 时间）</p>
+<p>用这个日期与今天日期计算天数差即可</p>
+</blockquote>
+<p>注册地址：<a href="https://run.claw.cloud/">https://run.claw.cloud/</a></p>
+<p>在页面左上角选择服务器的地址。（这里建议选US WEST，离国内近，而且人少一些，新加坡服务器人太多了）<br><img src="https://img.infinitycm.top/file/20260322223109079.webp"></p>
+<h2 id="第二步，部署项目"><a href="#第二步，部署项目" class="headerlink" title="第二步，部署项目"></a>第二步，部署项目</h2><h3 id="项目一（vless）"><a href="#项目一（vless）" class="headerlink" title="项目一（vless）"></a>项目一（vless）</h3><ol>
+<li>点击<code>App Launchpad</code>，点击右上角的<code>Create App</code>。</li>
+<li><code>Application Name</code>随便改，这是项目的名字。</li>
+<li><code>Image Name</code>改成<code>7techlife/seven</code>。</li>
+<li><code>Usage</code>把CPU和内存都拉到最小。（牺牲点稳定性优先保障流量）</li>
+<li>其他不动，点击<code>Deploy Application</code></li>
+<li>部署完成后进入项目，在<code>Overview</code>最下面点击Logs。（要等<code>Status</code>是<code>Active</code>再弄）</li>
+<li>在Logs界面可以选择复制单个节点链接导入代理软件，也可以复制聚合链接文本导入全部。</li>
+</ol>
+<h3 id="项目二（Hysteria2）"><a href="#项目二（Hysteria2）" class="headerlink" title="项目二（Hysteria2）"></a>项目二（Hysteria2）</h3><ol>
+<li>点击<code>App Launchpad</code>，点击右上角的<code>Create App</code>。</li>
+<li><code>Application Name</code>随便改，这是项目的名字。</li>
+<li><code>Image Name</code>改成<code>7techlife/sevenhy2</code>。</li>
+<li><code>Usage</code>把CPU和内存都拉到最小。（牺牲点稳定性优先保障流量）</li>
+<li><code>Network</code>的<code>Container Port</code>填写<code>7777</code>，开启<code>Public Access</code>，把后面链接的<code>https</code>前缀改选成<code>udp</code></li>
+<li><code>Advanced Configuration</code>的<code>Environment Variables</code>添加<code>password=自定义密码</code>，防止应用重启导致订阅链接更改。</li>
+<li>其他不动，点击<code>Deploy Application</code></li>
+<li>部署完成后进入项目，在<code>Overview</code>最下面点击Logs。（要等<code>Status</code>是<code>Active</code>再弄）</li>
+<li>在Logs界面复制提供的<code>链接模板</code>，导入代理软件。</li>
+<li>进入项目，在<code>Overview</code>最下面找到<code>Network</code>-<code>Public Address</code>（右边那个），复制下面的udp链接</li>
+<li>在代理软件里把这条订阅链接的<code>地址（或者叫服务器）</code>改成udp链接（并删掉<code>udp://</code>和原链接后面的<code>：端口号</code>），再把<code>端口号</code>设置成udp链接里的端口（不是7777的那个），点击保存即可。</li>
+</ol>
+]]></content>
+      <categories>
+        <category>Tutorials</category>
+      </categories>
+      <tags>
+        <tag>机场</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>联系方式</title>
+    <url>/2026/02/08/%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F/</url>
+    <content><![CDATA[<div class="flink"><div class="flink-name">友情链接</div><div class="flink-desc">那些人，那些事</div><div class="flink-list">
+      <div class="flink-list-item">
+        <a href="https:&#x2F;&#x2F;mygame123.pages.dev&#x2F;" title="虫鸣游戏小栈" target="_blank">
+          <div class="flink-item-icon">
+            <img class="no-lightbox" src="https:&#x2F;&#x2F;img.infinitycm.top&#x2F;file&#x2F;touxiang.webp" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="虫鸣游戏小栈" />
+          </div>
+          <div class="flink-item-name">虫鸣游戏小栈</div>
+          <div class="flink-item-desc" title="123云盘游戏资源.">123云盘游戏资源.</div>
+        </a>
+      </div>
+      <div class="flink-list-item">
+        <a href="https:&#x2F;&#x2F;hexo.io&#x2F;zh-tw&#x2F;" title="Hexo" target="_blank">
+          <div class="flink-item-icon">
+            <img class="no-lightbox" src="https:&#x2F;&#x2F;d33wubrfki0l68.cloudfront.net&#x2F;6657ba50e702d84afb32fe846bed54fba1a77add&#x2F;827ae&#x2F;logo.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="Hexo" />
+          </div>
+          <div class="flink-item-name">Hexo</div>
+          <div class="flink-item-desc" title="快速、简单且强大的网志框架">快速、简单且强大的网志框架</div>
+        </a>
+      </div></div><div class="flink-name">联系方式&#x2F;交流群组</div><div class="flink-desc">点击即可加入</div><div class="flink-list">
+      <div class="flink-list-item">
+        <a href="http:&#x2F;&#x2F;www.coolapk.com&#x2F;u&#x2F;29962131" title="不可能虫鸣" target="_blank">
+          <div class="flink-item-icon">
+            <img class="no-lightbox" src="https:&#x2F;&#x2F;img.infinitycm.top&#x2F;file&#x2F;20260208193355196.webp" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="不可能虫鸣" />
+          </div>
+          <div class="flink-item-name">不可能虫鸣</div>
+          <div class="flink-item-desc" title="分享美好科技生活">分享美好科技生活</div>
+        </a>
+      </div>
+      <div class="flink-list-item">
+        <a href="https:&#x2F;&#x2F;qm.qq.com&#x2F;q&#x2F;FzIFQuBnwG" title="虫鸣小栈" target="_blank">
+          <div class="flink-item-icon">
+            <img class="no-lightbox" src="https:&#x2F;&#x2F;img.infinitycm.top&#x2F;file&#x2F;20260208193448030.webp" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="虫鸣小栈" />
+          </div>
+          <div class="flink-item-name">虫鸣小栈</div>
+          <div class="flink-item-desc" title="轻松做自己">轻松做自己</div>
+        </a>
+      </div>
+      <div class="flink-list-item">
+        <a href="https:&#x2F;&#x2F;t.me&#x2F;+FA4BSZ0P0uQwZDI1" title="不可能虫鸣" target="_blank">
+          <div class="flink-item-icon">
+            <img class="no-lightbox" src="https:&#x2F;&#x2F;img.infinitycm.top&#x2F;file&#x2F;20260208193729810.webp" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="不可能虫鸣" />
+          </div>
+          <div class="flink-item-name">不可能虫鸣</div>
+          <div class="flink-item-desc" title="信息传递的新时代">信息传递的新时代</div>
+        </a>
+      </div></div><div class="flink-name">打赏通道</div><div class="flink-desc">暂时先用这个</div><div class="flink-list">
+      <div class="flink-list-item">
+        <a href="https:&#x2F;&#x2F;mp.weixin.qq.com&#x2F;s&#x2F;O5jzeMnp2JzfvNo2j1DMfg" title="不可能虫鸣" target="_blank">
+          <div class="flink-item-icon">
+            <img class="no-lightbox" src="https:&#x2F;&#x2F;img.infinitycm.top&#x2F;file&#x2F;20260209091750066.webp" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="不可能虫鸣" />
+          </div>
+          <div class="flink-item-name">不可能虫鸣</div>
+          <div class="flink-item-desc" title="公众号打赏">公众号打赏</div>
+        </a>
+      </div></div></div>
+
+]]></content>
+      <categories>
+        <category>公告</category>
+      </categories>
+      <tags>
+        <tag>公告</tag>
+      </tags>
   </entry>
   <entry>
     <title>阅读legado</title>
