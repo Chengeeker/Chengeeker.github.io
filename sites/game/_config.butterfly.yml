@@ -100,7 +100,7 @@ footer_img: transparent
 # Website Background
 # Can set it to color, image URL or an array containing colors and/or image URLs
 # If an array is provided, a random background will be selected from the array on each load
-background: https://img.infinitycm.top/file/bizhi.webp
+background: https://img.infinitycm.top/file/20260207141026460.webp
 
 cover:
   # Disable the cover or not
@@ -1078,7 +1078,7 @@ css_prefix: true
 inject:
   head:
     - '<style>html{background:#101218!important}body{background:transparent!important}#web_bg,#web_bg.bg-animation,#page-header{animation:none!important;-webkit-animation:none!important;opacity:1!important}</style>'
-    - '<link rel="preload" as="image" href="https://img.infinitycm.top/file/bizhi.webp">'
+    - '<link rel="preload" as="image" href="https://img.infinitycm.top/file/20260207141026460.webp">'
     - '<link rel="stylesheet" href="/game/css/game-link-icons.css">'
     # Standalone LucentUI Liquid Glass (shared module, subpath-prefixed for /game/)
     - '<link rel="stylesheet" href="/game/butterfly-glass/css/glass-customizer.css">'
