@@ -283,7 +283,19 @@
   icon_url: /images/apps/knowledge-explorer.svg
   color: "#8b5cf6"
 
-- category: Hexo 插件与主题增强
+- category: Hexo 主题与插件
+  name: Butterfly（定制版）
+  version: 5.7.3-cm.1
+  platform: Hexo · Theme
+  desc: 基于上游 Butterfly 5.7.3 的个人定制分支：内置无缝全页壁纸（去双重背景）、首帧防闪白、原生应用中心（分类折叠与排序）及图库加载修复。
+  repo: https://github.com/Chengeeker/hexo-theme-butterfly
+  updated: "2026-12-26"
+  stars: 0
+  icon: fa-solid fa-palette
+  icon_url: /images/apps/butterfly.webp
+  color: "#49b1f5"
+
+- category: Hexo 主题与插件
   name: Hexo-Butterfly-Glass
   version: v2.1.1
   platform: Hexo · CSS/JS
@@ -295,7 +307,7 @@
   icon: fa-solid fa-droplet
   color: "#06b6d4"
 
-- category: Hexo 插件与主题增强
+- category: Hexo 主题与插件
   name: New-Aplayer
   version: v3.1.0
   platform: Hexo · Player
@@ -307,7 +319,7 @@
   icon: fa-solid fa-compact-disc
   color: "#ec4899"
 
-- category: Hexo 插件与主题增强
+- category: Hexo 主题与插件
   name: hexo-game-ratings
   version: v0.1.2
   platform: Hexo · Plugin
@@ -319,12 +331,14 @@
   icon: fa-solid fa-star-half-stroke
   color: "#eab308"
 
-- category: Hexo 插件与主题增强
+- category: Hexo 主题与插件
   name: hexo-cache-refresh
+  version: v1.0.0
   platform: Hexo · SW
   desc: 适用于 Hexo 和 hexo-offline 的缓存更新方案：联网优先检查新版，断网读取最近缓存，支持 1 / 0 开关。
   repo: https://github.com/Chengeeker/hexo-cache-refresh
-  updated: "2026-12-23"
+  release: https://github.com/Chengeeker/hexo-cache-refresh/releases/latest
+  updated: "2026-12-26"
   stars: 0
   icon: fa-solid fa-rotate
   color: "#14b8a6"
