@@ -14,15 +14,15 @@ comments: false
   link_list:
     - name: 个人博客
       link: /
-      avatar: https://img.infinitycm.top/file/IMG_20250116_193218.webp
+      avatar: /images/about/blog.svg
       descr: 教程 / 资源 / 杂七杂八
     - name: 虫鸣游戏小栈
       link: /game/
-      avatar: https://img.infinitycm.top/file/touxiang.webp
+      avatar: /images/about/game.svg
       descr: 个人备份的游戏资源
     - name: Forkedg
       link: https://github.com/Chengeeker/forkedg
-      avatar: https://img.infinitycm.top/file/20260301193223397.webp
+      avatar: /images/about/forkedg.svg
       descr: 边缘网络实验项目
 
 - class_name: 社交链接
