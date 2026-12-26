@@ -18,6 +18,8 @@
   platform: Android · Windows
   desc: 局域网优先的跨设备工作台，在手机与电脑之间发现设备、建立会话、传输文件，并查看轻量工作区数据。
   repo: https://github.com/Chengeeker/Hinge
+  updated: "2026-12-26"
+  stars: 12
   release: https://github.com/Chengeeker/Hinge/releases/latest
   icon: fa-solid fa-link
   icon_url: /images/apps/hinge.webp
@@ -29,6 +31,8 @@
   platform: Android · Xposed
   desc: Hinge 待命助手，为 Android 版 Hinge 提供低功耗待命、蓝牙唤醒与连接状态检查。
   repo: https://github.com/Chengeeker/Hinge-Xposed
+  updated: "2026-12-26"
+  stars: 0
   release: https://github.com/Chengeeker/Hinge-Xposed/releases/latest
   icon: fa-solid fa-bolt
   icon_url: /images/apps/hinge-xposed.svg
@@ -40,6 +44,8 @@
   platform: Android
   desc: 基于 Xime 的二改版本，同步上游更新的同时进行更多优化并新增部分功能。
   repo: https://github.com/Chengeeker/Xime
+  updated: "2026-12-22"
+  stars: 0
   release: https://github.com/Chengeeker/Xime/releases/latest
   icon: fa-solid fa-keyboard
   icon_url: /images/apps/xime.webp
@@ -51,6 +57,8 @@
   platform: Android
   desc: 基于 Compose Material 3 打造的第三方源社区客户端。
   repo: https://github.com/Chengeeker/Ycoo-Community
+  updated: "2026-12-23"
+  stars: 2
   release: https://github.com/Chengeeker/Ycoo-Community/releases/latest
   icon: fa-solid fa-users
   icon_url: /images/apps/ycoo-community.webp
@@ -62,6 +70,8 @@
   platform: Android
   desc: 第三方 MT 论坛 Compose Material 3 Android 客户端。
   repo: https://github.com/Chengeeker/MT-Forum
+  updated: "2026-12-22"
+  stars: 1
   release: https://github.com/Chengeeker/MT-Forum/releases/latest
   icon: fa-solid fa-comments
   icon_url: /images/apps/mt-forum.webp
@@ -73,6 +83,8 @@
   platform: Android
   desc: Android 视频应用，支持播放、下载与内容订阅。
   repo: https://github.com/Chengeeker/RealDrama
+  updated: "2026-12-20"
+  stars: 1
   release: https://github.com/Chengeeker/RealDrama/releases/latest
   icon: fa-solid fa-clapperboard
   icon_url: /images/apps/realdrama.webp
@@ -84,6 +96,8 @@
   platform: Android
   desc: Android 阅读应用，支持信息流、消息与媒体浏览。
   repo: https://github.com/Chengeeker/RedNote
+  updated: "2026-12-21"
+  stars: 6
   release: https://github.com/Chengeeker/RedNote/releases/latest
   icon: fa-solid fa-book-open
   icon_url: /images/apps/rednote.webp
@@ -95,6 +109,8 @@
   platform: Android
   desc: Android 阅读应用，支持文章、评论与媒体浏览。
   repo: https://github.com/Chengeeker/GreenNote
+  updated: "2026-12-20"
+  stars: 2
   release: https://github.com/Chengeeker/GreenNote/releases/latest
   icon: fa-solid fa-leaf
   icon_url: /images/apps/greennote.webp
@@ -106,6 +122,8 @@
   platform: Android
   desc: Android 音乐应用，支持歌单、歌词与离线播放。
   repo: https://github.com/Chengeeker/RedMusic
+  updated: "2026-12-20"
+  stars: 0
   release: https://github.com/Chengeeker/RedMusic/releases/latest
   icon: fa-solid fa-music
   icon_url: /images/apps/redmusic.webp
@@ -117,6 +135,8 @@
   platform: Android
   desc: Android 音乐应用，支持歌单、歌词与离线播放。
   repo: https://github.com/Chengeeker/GreenMusic
+  updated: "2026-12-20"
+  stars: 1
   release: https://github.com/Chengeeker/GreenMusic/releases/latest
   icon: fa-solid fa-headphones
   icon_url: /images/apps/greenmusic.webp
@@ -128,6 +148,8 @@
   platform: Android
   desc: 基于 Lucent UI 的 Android 本地与媒体播放器。
   repo: https://github.com/Chengeeker/Lucent-Player
+  updated: "2026-12-20"
+  stars: 1
   release: https://github.com/Chengeeker/Lucent-Player/releases/latest
   icon: fa-solid fa-play
   icon_url: /images/apps/lucent-player.webp
@@ -139,6 +161,8 @@
   platform: Android
   desc: 基于 Lucent UI 构建的 WebDAV 媒体播放器。
   repo: https://github.com/Chengeeker/WebAlbum
+  updated: "2026-12-20"
+  stars: 2
   release: https://github.com/Chengeeker/WebAlbum/releases/latest
   icon: fa-solid fa-photo-film
   icon_url: /images/apps/webalbum.webp
@@ -150,6 +174,8 @@
   platform: Android
   desc: Android 阅读应用，支持信息流、媒体浏览与个性化设置。
   repo: https://github.com/Chengeeker/Review
+  updated: "2026-12-20"
+  stars: 3
   release: https://github.com/Chengeeker/Review/releases/latest
   icon: fa-solid fa-newspaper
   icon_url: /images/apps/review.webp
@@ -161,6 +187,8 @@
   platform: Android
   desc: Android 阅读应用，支持时间线、对话与媒体浏览。
   repo: https://github.com/Chengeeker/ReviewX
+  updated: "2026-12-20"
+  stars: 5
   release: https://github.com/Chengeeker/ReviewX/releases/latest
   icon: fa-solid fa-stream
   icon_url: /images/apps/reviewx.webp
@@ -172,6 +200,8 @@
   platform: Android
   desc: Android 阅读应用，支持讨论、书签与媒体浏览。
   repo: https://github.com/Chengeeker/Lurk
+  updated: "2026-12-20"
+  stars: 0
   release: https://github.com/Chengeeker/Lurk/releases/latest
   icon: fa-solid fa-bookmark
   icon_url: /images/apps/lurk.webp
@@ -183,6 +213,8 @@
   platform: Android · Web
   desc: 个人 CalDAV 日历服务与客户端，支持 Google 日历 ZIP 导入与网页日历。
   repo: https://github.com/Chengeeker/Qili
+  updated: "2026-12-20"
+  stars: 0
   release: https://github.com/Chengeeker/Qili/releases/latest
   icon: fa-solid fa-calendar-days
   icon_url: /images/apps/qili.svg
@@ -194,6 +226,8 @@
   platform: Windows
   desc: Windows 实时画面增强工具，为游戏和浏览器视频独立选择补帧与缩放方案。
   repo: https://github.com/Chengeeker/FrameKite
+  updated: "2026-12-25"
+  stars: 0
   release: https://github.com/Chengeeker/FrameKite/releases/latest
   icon: fa-solid fa-film
   icon_url: /images/apps/framekite.webp
@@ -205,6 +239,8 @@
   platform: Windows
   desc: 适用于部分无法双击运行 .msi 安装程序的 Windows 电脑辅助安装工具。
   repo: https://github.com/Chengeeker/MSIInstaller
+  updated: "2026-12-20"
+  stars: 1
   release: https://github.com/Chengeeker/MSIInstaller/releases/latest
   icon: fa-solid fa-box-open
   color: "#0369a1"
@@ -215,6 +251,8 @@
   platform: Desktop · CF
   desc: 基于 CF Workers/Pages 平台的边缘计算隧道解密方案桌面客户端。
   repo: https://github.com/Chengeeker/forkedg
+  updated: "2026-12-20"
+  stars: 1
   release: https://github.com/Chengeeker/forkedg/releases/latest
   icon: fa-solid fa-network-wired
   color: "#f97316"
@@ -225,6 +263,8 @@
   platform: Android
   desc: 给小朋友设计的数学教学益智答题小游戏。
   repo: https://github.com/Chengeeker/MathPlanet
+  updated: "2026-12-20"
+  stars: 0
   release: https://github.com/Chengeeker/MathPlanet/releases/latest
   icon: fa-solid fa-calculator
   icon_url: /images/apps/mathplanet.svg
@@ -236,6 +276,8 @@
   platform: Android
   desc: 给小朋友设计的覆盖各领域的百科益智教学答题小游戏。
   repo: https://github.com/Chengeeker/KnowledgeExplorer
+  updated: "2026-12-20"
+  stars: 0
   release: https://github.com/Chengeeker/KnowledgeExplorer/releases/latest
   icon: fa-solid fa-compass
   icon_url: /images/apps/knowledge-explorer.svg
@@ -247,6 +289,8 @@
   platform: Hexo · CSS/JS
   desc: 模块化液态玻璃增强系统，集成 LucentUI 预设（通透磨砂 / 经典玻璃 / 自定义）与右侧悬浮设置面板。
   repo: https://github.com/Chengeeker/Hexo-Butterfly-Glass
+  updated: "2026-12-26"
+  stars: 0
   release: https://github.com/Chengeeker/Hexo-Butterfly-Glass/releases/latest
   icon: fa-solid fa-droplet
   color: "#06b6d4"
@@ -257,6 +301,8 @@
   platform: Hexo · Player
   desc: 基于 hexo-tag-aplayer 的二改增强版，支持液态玻璃外观、自由拖拽边缘停靠与悬浮歌词胶囊。
   repo: https://github.com/Chengeeker/New-Aplayer
+  updated: "2026-12-26"
+  stars: 0
   release: https://github.com/Chengeeker/New-Aplayer/releases/latest
   icon: fa-solid fa-compact-disc
   color: "#ec4899"
@@ -267,6 +313,8 @@
   platform: Hexo · Plugin
   desc: 开源 Hexo 插件，自动生成 Steam、Epic Games 与 Xbox 玩家评分卡片。
   repo: https://github.com/Chengeeker/hexo-game-ratings
+  updated: "2026-12-19"
+  stars: 0
   release: https://github.com/Chengeeker/hexo-game-ratings/releases/latest
   icon: fa-solid fa-star-half-stroke
   color: "#eab308"
@@ -276,5 +324,7 @@
   platform: Hexo · SW
   desc: 适用于 Hexo 和 hexo-offline 的缓存更新方案：联网优先检查新版，断网读取最近缓存，支持 1 / 0 开关。
   repo: https://github.com/Chengeeker/hexo-cache-refresh
+  updated: "2026-12-23"
+  stars: 0
   icon: fa-solid fa-rotate
   color: "#14b8a6"
