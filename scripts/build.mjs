@@ -68,6 +68,18 @@ if (target === 'all' || target === 'game') {
   copyDir(path.join(gameDir, 'public'), path.join(distDir, 'game'))
 }
 
+// Copy same-origin vendor assets (eliminates external jsDelivr TLS handshakes)
+const vendorSrc = path.join(sharedDir, 'vendor')
+if (fs.existsSync(vendorSrc)) {
+  copyDir(vendorSrc, path.join(distDir, 'vendor'))
+}
+
+// Copy Cloudflare Pages headers config (static asset caching)
+const headersSrc = path.join(sharedDir, '_headers')
+if (fs.existsSync(headersSrc)) {
+  fs.copyFileSync(headersSrc, path.join(distDir, '_headers'))
+}
+
 // Required for GitHub Pages to serve dotfiles/folders without Jekyll processing
 fs.writeFileSync(path.join(distDir, '.nojekyll'), '')
 

@@ -1,0 +1,29 @@
+# Cloudflare Pages cache headers
+# Third-party libraries under /vendor/ rarely change and are served from same origin
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Unhashed first-party assets: fast repeat visits while still updating smoothly
+/css/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/js/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/butterfly-glass/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/img/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/game/css/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/game/js/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/game/butterfly-glass/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/game/img/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400

@@ -1124,15 +1124,15 @@ CDN:
     # disqusjs_css:
     # docsearch_css:
     # docsearch_js:
-    # egjs_infinitegrid:
+    egjs_infinitegrid: /vendor/infinitegrid.min.js
     # fancybox:
     # fancybox_css:
     # fireworks:
-    # fontawesome:
+    fontawesome: /vendor/fontawesome/css/all.min.css
     # gitalk:
     # gitalk_css:
     # giscus:
-    # instantpage:
+    instantpage: /vendor/instantpage.min.js
     # katex:
     # katex_copytex:
     # lazyload:
@@ -1140,19 +1140,19 @@ CDN:
     # main:
     # main_css:
     # mathjax:
-    # medium_zoom:
+    medium_zoom: /vendor/medium-zoom.min.js
     # mermaid:
     # prismjs_autoloader:
     # prismjs_js:
     # prismjs_lineNumber_js:
-    # pjax:
+    pjax: /vendor/pjax.min.js
     # sharejs:
     # sharejs_css:
     # snackbar:
     # snackbar_css:
     # translate:
     # twikoo:
-    # typed:
+    typed: /vendor/typed.umd.min.js
     # utils:
     # valine:
     # waline_css:
