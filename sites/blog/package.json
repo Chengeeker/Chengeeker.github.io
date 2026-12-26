@@ -1,0 +1,38 @@
+{
+  "name": "hexo-site",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "hexo generate",
+    "clean": "hexo clean",
+    "deploy": "hexo clean && hexo generate && hexo deploy",
+    "server": "hexo clean && hexo generate && hexo server"
+  },
+  "hexo": {
+    "version": "8.1.2"
+  },
+  "dependencies": {
+    "hexo": "^8.1.2",
+    "hexo-butterfly-artitalk": "^1.0.5",
+    "hexo-butterfly-hpptalk": "^1.0.4",
+    "hexo-deployer-git": "^4.0.0",
+    "hexo-game-ratings": "https://codeload.github.com/Chengeeker/hexo-game-ratings/tar.gz/e553eb2f60442bb6abe8e7795f7508c5c8b942f7",
+    "hexo-generator-archive": "^2.0.0",
+    "hexo-generator-category": "^2.0.0",
+    "hexo-generator-feed": "^3.0.0",
+    "hexo-generator-index": "^4.0.0",
+    "hexo-generator-searchdb": "^1.4.1",
+    "hexo-generator-tag": "^2.0.0",
+    "hexo-offline": "^3.0.0",
+    "hexo-renderer-ejs": "^2.0.0",
+    "hexo-renderer-marked": "^6.3.0",
+    "hexo-renderer-pug": "^3.0.0",
+    "hexo-renderer-stylus": "^3.0.1",
+    "hexo-server": "^3.0.0",
+    "hexo-tag-aplayer": "file:source/New-Aplayer",
+    "hexo-theme-butterfly": "^5.7.3",
+    "hexo-theme-landscape": "^1.0.0",
+    "hexo-theme-redefine": "^2.8.5",
+    "hexo-wordcount": "^6.0.1"
+  }
+}

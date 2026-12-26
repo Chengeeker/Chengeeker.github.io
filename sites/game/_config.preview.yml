@@ -1,0 +1,4 @@
+# Local preview keeps showing the saved Epic ratings without refreshing them.
+game_ratings:
+  epic:
+    auto_refresh: false

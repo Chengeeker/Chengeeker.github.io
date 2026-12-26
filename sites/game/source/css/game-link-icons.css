@@ -1,0 +1,73 @@
+#article-container .btn-beautify:is([href*=".123pan.cn/"], [href*=".123pan.com/"], [href*=".123865.com/"], [href*=".123912.com/"]) {
+  --game-link-icon: url(../images/game-downloads/123pan.ico);
+}
+
+#article-container .btn-beautify:is([href^="https://pan.baidu.com/" i], [href^="http://pan.baidu.com/" i]) {
+  --game-link-icon: url(../images/game-downloads/baidu.ico);
+}
+
+#article-container .btn-beautify:is([href^="https://pan.quark.cn/" i], [href^="http://pan.quark.cn/" i]) {
+  --game-link-icon: url(../images/game-downloads/quark.ico);
+}
+
+#article-container .btn-beautify:is([href^="https://cloud.189.cn/" i], [href^="http://cloud.189.cn/" i]) {
+  --game-link-icon: url(../images/game-downloads/tianyi.png);
+}
+
+#article-container .btn-beautify:is(
+  [href^="https://yun.139.com/" i], [href^="http://yun.139.com/" i],
+  [href^="https://caiyun.139.com/" i], [href^="http://caiyun.139.com/" i]
+) {
+  --game-link-icon: url(../images/game-downloads/mobile.png);
+}
+
+#article-container .btn-beautify:is([href^="https://pan.xunlei.com/" i], [href^="http://pan.xunlei.com/" i]) {
+  --game-link-icon: url(../images/game-downloads/xunlei.png);
+}
+
+#article-container .btn-beautify:is(
+  [href^="https://www.alipan.com/" i], [href^="http://www.alipan.com/" i],
+  [href^="https://alipan.com/" i], [href^="http://alipan.com/" i],
+  [href^="https://www.aliyundrive.com/" i], [href^="http://www.aliyundrive.com/" i],
+  [href^="https://aliyundrive.com/" i], [href^="http://aliyundrive.com/" i]
+) {
+  --game-link-icon: url(../images/game-downloads/aliyun.ico);
+}
+
+#article-container .btn-beautify[href^="https://www.xdgame.com/game/"] {
+  --game-link-icon: url(../images/game-downloads/xdgame.ico);
+}
+
+#article-container .btn-beautify[href^="https://store.steampowered.com/"] {
+  --game-link-icon: url(../images/game-downloads/steam.ico);
+}
+
+#article-container .btn-beautify:is([href^="https://store.epicgames.com/" i], [href^="http://store.epicgames.com/" i]),
+#article-container .store-review-epic .steam-review-icon {
+  --game-link-icon: url(../images/game-downloads/epic-store.ico);
+}
+
+/* Replace the glyph without changing the button or card layout. */
+#article-container .btn-beautify:is(
+  [href*=".123pan.cn/"], [href*=".123pan.com/"], [href*=".123865.com/"], [href*=".123912.com/"],
+  [href^="https://pan.baidu.com/" i], [href^="http://pan.baidu.com/" i],
+  [href^="https://pan.quark.cn/" i], [href^="http://pan.quark.cn/" i],
+  [href^="https://cloud.189.cn/" i], [href^="http://cloud.189.cn/" i],
+  [href^="https://yun.139.com/" i], [href^="http://yun.139.com/" i],
+  [href^="https://caiyun.139.com/" i], [href^="http://caiyun.139.com/" i],
+  [href^="https://pan.xunlei.com/" i], [href^="http://pan.xunlei.com/" i],
+  [href^="https://www.alipan.com/" i], [href^="http://www.alipan.com/" i],
+  [href^="https://alipan.com/" i], [href^="http://alipan.com/" i],
+  [href^="https://www.aliyundrive.com/" i], [href^="http://www.aliyundrive.com/" i],
+  [href^="https://aliyundrive.com/" i], [href^="http://aliyundrive.com/" i],
+  [href^="https://www.xdgame.com/game/"], [href^="https://store.steampowered.com/"],
+  [href^="https://store.epicgames.com/" i], [href^="http://store.epicgames.com/" i]
+) > i::before,
+#article-container .store-review-epic .steam-review-icon::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  background: var(--game-link-icon) center / contain no-repeat;
+}

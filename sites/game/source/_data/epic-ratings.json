@@ -1,0 +1,50 @@
+{
+  "checkedAt": "2026-11-20",
+  "description": "Manually verified snapshots of Epic player star ratings from external retrieval of official Epic product pages. Not live or automatically updated.",
+  "ratings": {
+    "alan-wake-2": {
+      "value": 4.8,
+      "sourceUrl": "https://store.epicgames.com/p/alan-wake-2",
+      "checkedAt": "2026-12-08"
+    },
+    "eternal-kingdom-3866a8": {
+      "value": 4.5,
+      "sourceUrl": "https://store.epicgames.com/zh-Hant/p/eternal-kingdom-3866a8",
+      "checkedAt": "2026-12-08"
+    },
+    "ladies-haven-53be85": {
+      "value": 4.8,
+      "sourceUrl": "https://store.epicgames.com/p/ladies-haven-53be85",
+      "checkedAt": "2026-12-08"
+    },
+    "stay-reserved-beauty-12bdfd": {
+      "value": 4.8,
+      "sourceUrl": "https://store.epicgames.com/p/stay-reserved-beauty-12bdfd",
+      "checkedAt": "2026-12-08"
+    },
+    "desertedlove-3df545": {
+      "value": 3.4,
+      "sourceUrl": "https://store.epicgames.com/zh-CN/p/desertedlove-3df545",
+      "checkedAt": "2026-12-08"
+    },
+    "pc-building-simulator-2": {
+      "value": 4.5,
+      "sourceUrl": "https://store.epicgames.com/en-US/p/pc-building-simulator-2",
+      "checkedAt": "2026-12-08"
+    },
+    "love-with-doctors-9ab1c0": {
+      "value": 4.2,
+      "sourceUrl": "https://store.epicgames.com/zh-CN/p/love-with-doctors-9ab1c0",
+      "checkedAt": "2026-12-08"
+    },
+    "flirty-landlord-gorgeous-tenants-9cbdd9": {
+      "value": 4.6,
+      "sourceUrl": "https://store.epicgames.com/p/flirty-landlord-gorgeous-tenants-9cbdd9",
+      "checkedAt": "2026-12-08"
+    },
+    "my-name-is-ximen-qing-ce3c5e": {
+      "value": 4.4,
+      "sourceUrl": "https://store.epicgames.com/p/my-name-is-ximen-qing-ce3c5e?lang=en-US"
+    }
+  }
+}

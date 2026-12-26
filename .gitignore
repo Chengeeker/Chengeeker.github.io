@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build outputs & Hexo cache
+dist/
+public/
+db.json
+.cache/
+.deploy*/
+.wrangler/
+
+# Secrets & local configs (NEVER commit)
+*.bks
+*.jks
+*.keystore
+*.pem
+*.env
+.env.*
+deploy_config.json
+_admin-config.yml
+_multiconfig.yml
+
+# Local databases & editor files
+data/
+*.db
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+*.zip

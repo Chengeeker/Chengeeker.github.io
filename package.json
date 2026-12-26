@@ -1,0 +1,13 @@
+{
+  "name": "infinitycm-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unified Hexo + Butterfly monorepo (blog at /, game stack at /game/)",
+  "scripts": {
+    "build:blog": "node scripts/build.mjs blog",
+    "build:game": "node scripts/build.mjs game",
+    "build": "node scripts/build.mjs all",
+    "preview": "node scripts/preview.mjs",
+    "clean": "node -e \"const fs=require('node:fs'); ['dist','sites/blog/public','sites/game/public','sites/blog/db.json','sites/game/db.json'].forEach(p=>fs.rmSync(p,{recursive:true,force:true}));\""
+  }
+}

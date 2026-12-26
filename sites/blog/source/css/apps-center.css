@@ -1,0 +1,202 @@
+/* 应用中心卡片样式（适配 Butterfly 浅色 / 深色模式） */
+
+.apps-intro {
+  margin-bottom: 18px;
+  color: var(--font-color);
+  opacity: 0.85;
+}
+
+.apps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+@media (min-width: 960px) {
+  .apps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.app-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--card-bg);
+  border: 1px solid rgba(128, 128, 128, 0.16);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.app-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+  border-color: rgba(73, 177, 245, 0.45);
+}
+
+.app-icon {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  min-height: 56px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--app-accent, #49b1f5);
+  color: #fff;
+  font-size: 24px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+#article-container .app-icon img {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+  display: block;
+  border-radius: 0 !important;
+}
+
+.app-icon:has(img) {
+  background: transparent;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.app-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.app-name {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--font-color);
+  line-height: 1.3;
+}
+
+.app-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.app-version {
+  background: rgba(73, 177, 245, 0.14);
+  color: #2b85e4;
+}
+
+.app-platform {
+  background: rgba(128, 128, 128, 0.12);
+  color: var(--font-color);
+  opacity: 0.8;
+}
+
+#article-container p.app-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--font-color);
+  opacity: 0.78;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.app-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  width: 82px;
+}
+
+#article-container a.app-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: none;
+  transition: opacity 0.2s ease, transform 0.15s ease, background-color 0.2s ease;
+}
+
+#article-container a.app-btn:hover {
+  opacity: 0.92;
+  text-decoration: none;
+}
+
+#article-container a.app-btn:active {
+  transform: scale(0.97);
+}
+
+#article-container a.app-btn-detail {
+  background: rgba(128, 128, 128, 0.14);
+  color: var(--font-color);
+}
+
+#article-container a.app-btn-download {
+  background: var(--btn-bg, #49b1f5);
+  color: #fff;
+}
+
+[data-theme='dark'] .app-card {
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.24);
+}
+
+[data-theme='dark'] .app-card:hover {
+  border-color: rgba(73, 177, 245, 0.5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+}
+
+[data-theme='dark'] .app-version {
+  background: rgba(73, 177, 245, 0.22);
+  color: #7cc4fa;
+}
+
+[data-theme='dark'] #article-container a.app-btn-detail {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 520px) {
+  .app-card {
+    padding: 13px;
+    gap: 11px;
+  }
+
+  .app-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+
+  .app-actions {
+    width: 72px;
+  }
+}

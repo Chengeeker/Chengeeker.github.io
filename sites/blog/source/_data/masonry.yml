@@ -1,0 +1,60 @@
+- image: /images/morning.webp
+  title: Light mode
+  description: Page wallpapers
+
+- image: /images/night.webp
+  title: Dark mode
+  description: Page wallpapers
+
+- image: /images/photo/a.jpg
+  title: 
+  description: 
+
+- image: /images/photo/1.jpg
+  title: wallpaper
+  description: 
+
+- image: /images/photo/2.jpg
+  title: wallpaper
+  description: 
+
+- image: /images/photo/3.jpg
+  title: wallpaper
+  description: 
+
+- image: /images/photo/4.jpg
+  title: wallpaper
+  description: 
+
+- image: /images/photo/5.jpg
+  title: wallpaper
+  description: 
+
+- image: /images/photo/6.jpg
+  title: wallpaper
+  description: 
+
+- image: /images/photo/7.jpg
+  title: wallpaper
+  description: 
+
+- image: /images/photo/8.jpg
+  title: wallpaper
+  description: 
+
+- image: /images/photo/9.jpg
+  title: wallpaper
+  description: 
+
+- image: /images/photo/10.jpg
+  title: wallpaper
+  description: 
+
+- image: /images/photo/11.jpg
+  title: wallpaper
+  description: 
+
+- image: /images/photo/12.jpg
+  title: wallpaper
+  description: 
+
