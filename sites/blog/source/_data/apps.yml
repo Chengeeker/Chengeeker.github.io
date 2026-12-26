@@ -1,17 +1,19 @@
-# 应用中心数据文件
+# 应用中心数据文件（按 category 分组展示，支持折叠）
 # 后续新增应用或替换为真实图标时，只需维护此文件并重新构建即可。
 # 字段说明：
+#   category: 分类名称（如 Android 应用 / Windows / 桌面工具 / 益智小游戏 / Hexo 插件）
 #   name: 应用名称
 #   desc: 应用简介
 #   repo: GitHub 仓库地址（“详情”按钮跳转）
-#   release: Release 下载地址（“下载”按钮跳转，留空则自动使用 repo/releases/latest）
+#   release: Release 下载地址（“下载”按钮跳转，留空则隐藏下载按钮）
 #   version: 当前展示版本（可选）
-#   platform: 平台标签，如 Android / Windows / Android · Windows（可选）
+#   platform: 平台标签，如 Android / Windows / Hexo（可选）
 #   icon: Font Awesome 图标类名（当 icon_url 为空时使用）
 #   icon_url: 自定义图标图片 URL（可选，填写后优先显示图片）
 #   color: 图标徽章背景色（十六进制）
 
-- name: Hinge
+- category: Android 应用
+  name: Hinge
   version: v3.14.1
   platform: Android · Windows
   desc: 局域网优先的跨设备工作台，在手机与电脑之间发现设备、建立会话、传输文件，并查看轻量工作区数据。
@@ -21,7 +23,8 @@
   icon_url: /images/apps/hinge.webp
   color: "#2563eb"
 
-- name: Hinge-Xposed
+- category: Android 应用
+  name: Hinge-Xposed
   version: v0.7.3
   platform: Android · Xposed
   desc: Hinge 待命助手，为 Android 版 Hinge 提供低功耗待命、蓝牙唤醒与连接状态检查。
@@ -31,17 +34,8 @@
   icon_url: /images/apps/hinge-xposed.svg
   color: "#056c57"
 
-- name: FrameKite（帧鸢）
-  version: v0.2.1
-  platform: Windows
-  desc: Windows 实时画面增强工具，为游戏和浏览器视频独立选择补帧与缩放方案。
-  repo: https://github.com/Chengeeker/FrameKite
-  release: https://github.com/Chengeeker/FrameKite/releases/latest
-  icon: fa-solid fa-film
-  icon_url: /images/apps/framekite.webp
-  color: "#0ea5e9"
-
-- name: Xime
+- category: Android 应用
+  name: Xime
   version: v3.7.6
   platform: Android
   desc: 基于 Xime 的二改版本，同步上游更新的同时进行更多优化并新增部分功能。
@@ -51,7 +45,8 @@
   icon_url: /images/apps/xime.webp
   color: "#10b981"
 
-- name: Ycoo-Community
+- category: Android 应用
+  name: Ycoo-Community
   version: v2.1.7
   platform: Android
   desc: 基于 Compose Material 3 打造的第三方源社区客户端。
@@ -61,7 +56,8 @@
   icon_url: /images/apps/ycoo-community.webp
   color: "#6366f1"
 
-- name: MT-Forum
+- category: Android 应用
+  name: MT-Forum
   version: v1.7.10
   platform: Android
   desc: 第三方 MT 论坛 Compose Material 3 Android 客户端。
@@ -71,7 +67,8 @@
   icon_url: /images/apps/mt-forum.webp
   color: "#0284c7"
 
-- name: RealDrama
+- category: Android 应用
+  name: RealDrama
   version: v2.4.4
   platform: Android
   desc: Android 视频应用，支持播放、下载与内容订阅。
@@ -81,7 +78,8 @@
   icon_url: /images/apps/realdrama.webp
   color: "#db2777"
 
-- name: RedNote
+- category: Android 应用
+  name: RedNote
   version: v1.2.5
   platform: Android
   desc: Android 阅读应用，支持信息流、消息与媒体浏览。
@@ -91,7 +89,8 @@
   icon_url: /images/apps/rednote.webp
   color: "#ef4444"
 
-- name: GreenNote
+- category: Android 应用
+  name: GreenNote
   version: v2.2.4
   platform: Android
   desc: Android 阅读应用，支持文章、评论与媒体浏览。
@@ -101,7 +100,8 @@
   icon_url: /images/apps/greennote.webp
   color: "#16a34a"
 
-- name: RedMusic
+- category: Android 应用
+  name: RedMusic
   version: v2.3.3
   platform: Android
   desc: Android 音乐应用，支持歌单、歌词与离线播放。
@@ -111,7 +111,8 @@
   icon_url: /images/apps/redmusic.webp
   color: "#e11d48"
 
-- name: GreenMusic
+- category: Android 应用
+  name: GreenMusic
   version: v1.4.3
   platform: Android
   desc: Android 音乐应用，支持歌单、歌词与离线播放。
@@ -121,7 +122,8 @@
   icon_url: /images/apps/greenmusic.webp
   color: "#059669"
 
-- name: Lucent-Player
+- category: Android 应用
+  name: Lucent-Player
   version: v1.7.5
   platform: Android
   desc: 基于 Lucent UI 的 Android 本地与媒体播放器。
@@ -131,7 +133,8 @@
   icon_url: /images/apps/lucent-player.webp
   color: "#0891b2"
 
-- name: WebAlbum
+- category: Android 应用
+  name: WebAlbum
   version: v1.8.6
   platform: Android
   desc: 基于 Lucent UI 构建的 WebDAV 媒体播放器。
@@ -141,7 +144,8 @@
   icon_url: /images/apps/webalbum.webp
   color: "#7c3aed"
 
-- name: Review
+- category: Android 应用
+  name: Review
   version: v3.20.5
   platform: Android
   desc: Android 阅读应用，支持信息流、媒体浏览与个性化设置。
@@ -151,7 +155,8 @@
   icon_url: /images/apps/review.webp
   color: "#d97706"
 
-- name: ReviewX
+- category: Android 应用
+  name: ReviewX
   version: v2.5.4
   platform: Android
   desc: Android 阅读应用，支持时间线、对话与媒体浏览。
@@ -161,7 +166,8 @@
   icon_url: /images/apps/reviewx.webp
   color: "#ea580c"
 
-- name: Lurk
+- category: Android 应用
+  name: Lurk
   version: v3.2.8+134
   platform: Android
   desc: Android 阅读应用，支持讨论、书签与媒体浏览。
@@ -171,7 +177,8 @@
   icon_url: /images/apps/lurk.webp
   color: "#475569"
 
-- name: Qili（栖历）
+- category: Android 应用
+  name: Qili（栖历）
   version: android-v1.1.4
   platform: Android · Web
   desc: 个人 CalDAV 日历服务与客户端，支持 Google 日历 ZIP 导入与网页日历。
@@ -181,7 +188,39 @@
   icon_url: /images/apps/qili.svg
   color: "#0d9488"
 
-- name: MathPlanet
+- category: Windows / 桌面工具
+  name: FrameKite（帧鸢）
+  version: v0.2.1
+  platform: Windows
+  desc: Windows 实时画面增强工具，为游戏和浏览器视频独立选择补帧与缩放方案。
+  repo: https://github.com/Chengeeker/FrameKite
+  release: https://github.com/Chengeeker/FrameKite/releases/latest
+  icon: fa-solid fa-film
+  icon_url: /images/apps/framekite.webp
+  color: "#0ea5e9"
+
+- category: Windows / 桌面工具
+  name: MSIInstaller
+  version: v1.0.3
+  platform: Windows
+  desc: 适用于部分无法双击运行 .msi 安装程序的 Windows 电脑辅助安装工具。
+  repo: https://github.com/Chengeeker/MSIInstaller
+  release: https://github.com/Chengeeker/MSIInstaller/releases/latest
+  icon: fa-solid fa-box-open
+  color: "#0369a1"
+
+- category: Windows / 桌面工具
+  name: forkedg
+  version: desktop-v1.2.4
+  platform: Desktop · CF
+  desc: 基于 CF Workers/Pages 平台的边缘计算隧道解密方案桌面客户端。
+  repo: https://github.com/Chengeeker/forkedg
+  release: https://github.com/Chengeeker/forkedg/releases/latest
+  icon: fa-solid fa-network-wired
+  color: "#f97316"
+
+- category: 益智小游戏
+  name: MathPlanet
   version: v3.0.8
   platform: Android
   desc: 给小朋友设计的数学教学益智答题小游戏。
@@ -191,7 +230,8 @@
   icon_url: /images/apps/mathplanet.svg
   color: "#f59e0b"
 
-- name: KnowledgeExplorer
+- category: 益智小游戏
+  name: KnowledgeExplorer
   version: v0.2.3
   platform: Android
   desc: 给小朋友设计的覆盖各领域的百科益智教学答题小游戏。
@@ -201,20 +241,40 @@
   icon_url: /images/apps/knowledge-explorer.svg
   color: "#8b5cf6"
 
-- name: MSIInstaller
-  version: v1.0.3
-  platform: Windows
-  desc: 适用于部分无法双击运行 .msi 安装程序的 Windows 电脑辅助安装工具。
-  repo: https://github.com/Chengeeker/MSIInstaller
-  release: https://github.com/Chengeeker/MSIInstaller/releases/latest
-  icon: fa-solid fa-box-open
-  color: "#0369a1"
+- category: Hexo 插件与主题增强
+  name: Hexo-Butterfly-Glass
+  version: v2.1.1
+  platform: Hexo · CSS/JS
+  desc: 模块化液态玻璃增强系统，集成 LucentUI 预设（通透磨砂 / 经典玻璃 / 自定义）与右侧悬浮设置面板。
+  repo: https://github.com/Chengeeker/Hexo-Butterfly-Glass
+  release: https://github.com/Chengeeker/Hexo-Butterfly-Glass/releases/latest
+  icon: fa-solid fa-droplet
+  color: "#06b6d4"
 
-- name: forkedg
-  version: desktop-v1.2.4
-  platform: Desktop · CF
-  desc: 基于 CF Workers/Pages 平台的边缘计算隧道解密方案桌面客户端。
-  repo: https://github.com/Chengeeker/forkedg
-  release: https://github.com/Chengeeker/forkedg/releases/latest
-  icon: fa-solid fa-network-wired
-  color: "#f97316"
+- category: Hexo 插件与主题增强
+  name: New-Aplayer
+  version: v3.1.0
+  platform: Hexo · Player
+  desc: 基于 hexo-tag-aplayer 的二改增强版，支持液态玻璃外观、自由拖拽边缘停靠与悬浮歌词胶囊。
+  repo: https://github.com/Chengeeker/New-Aplayer
+  release: https://github.com/Chengeeker/New-Aplayer/releases/latest
+  icon: fa-solid fa-compact-disc
+  color: "#ec4899"
+
+- category: Hexo 插件与主题增强
+  name: hexo-game-ratings
+  version: v0.1.2
+  platform: Hexo · Plugin
+  desc: 开源 Hexo 插件，自动生成 Steam、Epic Games 与 Xbox 玩家评分卡片。
+  repo: https://github.com/Chengeeker/hexo-game-ratings
+  release: https://github.com/Chengeeker/hexo-game-ratings/releases/latest
+  icon: fa-solid fa-star-half-stroke
+  color: "#eab308"
+
+- category: Hexo 插件与主题增强
+  name: hexo-cache-refresh
+  platform: Hexo · SW
+  desc: 适用于 Hexo 和 hexo-offline 的缓存更新方案：联网优先检查新版，断网读取最近缓存，支持 1 / 0 开关。
+  repo: https://github.com/Chengeeker/hexo-cache-refresh
+  icon: fa-solid fa-rotate
+  color: "#14b8a6"
