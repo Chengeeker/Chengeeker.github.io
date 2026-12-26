@@ -6,24 +6,38 @@ import { fileURLToPath } from 'node:url'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const rootDir = path.resolve(__dirname, '..')
 const distDir = path.join(rootDir, 'dist')
+const sharedDir = path.join(rootDir, 'shared')
 const blogDir = path.join(rootDir, 'sites', 'blog')
 const gameDir = path.join(rootDir, 'sites', 'game')
 
 const target = process.argv[2] || 'all'
 
+function copyDir(src, dest) {
+  fs.rmSync(dest, { recursive: true, force: true })
+  fs.mkdirSync(path.dirname(dest), { recursive: true })
+  fs.cpSync(src, dest, { recursive: true })
+}
+
+function syncShared(siteDir, label) {
+  console.log(`\n==> [${label}] syncing shared modules`)
+  const glassSrc = path.join(sharedDir, 'butterfly-glass')
+  if (fs.existsSync(glassSrc)) {
+    copyDir(glassSrc, path.join(siteDir, 'source', 'butterfly-glass'))
+  }
+  const swRefreshSrc = path.join(sharedDir, 'cache-refresh', 'workbox-refresh-once.js')
+  if (fs.existsSync(swRefreshSrc)) {
+    fs.copyFileSync(swRefreshSrc, path.join(siteDir, 'source', 'workbox-refresh-once.js'))
+  }
+}
+
 function runHexo(cwd, label) {
-  console.log(`\n==> [${label}] hexo clean && hexo generate`)
+  syncShared(cwd, label)
+  console.log(`==> [${label}] hexo clean && hexo generate`)
   execSync('npx hexo clean && npx hexo generate', {
     cwd,
     stdio: 'inherit',
     env: { ...process.env }
   })
-}
-
-function copyDir(src, dest) {
-  fs.rmSync(dest, { recursive: true, force: true })
-  fs.mkdirSync(path.dirname(dest), { recursive: true })
-  fs.cpSync(src, dest, { recursive: true })
 }
 
 if (target === 'all') {
@@ -35,7 +49,6 @@ if (target === 'all' || target === 'blog') {
   runHexo(blogDir, 'blog -> /')
   const blogPublic = path.join(blogDir, 'public')
   if (target === 'blog') {
-    // Preserve dist/game if rebuilding only blog
     const gameBackup = path.join(distDir, 'game')
     const hasGame = fs.existsSync(gameBackup)
     const tmpGame = path.join(rootDir, '.tmp-game-dist')

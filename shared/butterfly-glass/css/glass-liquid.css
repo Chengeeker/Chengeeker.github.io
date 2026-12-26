@@ -24,15 +24,15 @@ html.lg-full:not(.lg-mobile):not(.lg-reduced):not(.lg-fallback):not(.lg-disabled
    * Filter Effects applies this filter to the backdrop image. It does not
    * filter the element's own text/content, so headings remain crisp.
    */
-  backdrop-filter:
+  backdrop-filter: var(--lg-custom-backdrop,
     url("/butterfly-glass/glass-refraction.svg#lg-liquid-refraction")
     blur(var(--lg-liquid-blur))
-    saturate(var(--lg-liquid-saturate));
+    saturate(var(--lg-liquid-saturate)));
 
-  -webkit-backdrop-filter:
+  -webkit-backdrop-filter: var(--lg-custom-backdrop,
     url("/butterfly-glass/glass-refraction.svg#lg-liquid-refraction")
     blur(var(--lg-liquid-blur))
-    saturate(var(--lg-liquid-saturate));
+    saturate(var(--lg-liquid-saturate)));
 }
 
 /* ---------- Quiet edge depth ---------- */

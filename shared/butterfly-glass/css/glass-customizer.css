@@ -1,0 +1,636 @@
+/*
+ * Butterfly Glass — LucentUI Liquid Glass Edition
+ * Clean standalone stylesheet (NO legacy glass-core / glass-environment overlays).
+ * Matches LucentUI's CustomGlass.kt & spec/glass.md:
+ *   - 通透磨砂 (translucent): 2px blur, 92% surface tint (#1B1C20 dark / #FFFFFF light)
+ *   - 经典玻璃 (classic):     6px blur, 70% surface tint
+ *   - 自定义 (custom):        refraction 0-145% (100), dispersion 0-250% (63),
+ *                             blur 0-24px step 0.5 (1), highlight 0-200% (80)
+ */
+
+:root {
+  --lg-surface-bg: rgba(255, 255, 255, 0.78);
+  --lg-header-bg: rgba(255, 255, 255, 0.82);
+  --lg-border-color: rgba(255, 255, 255, 0.82);
+  --lg-rim-top: rgba(255, 255, 255, 0.92);
+  --lg-rim-bottom: rgba(15, 23, 42, 0.10);
+  --lg-card-backdrop: blur(18px) saturate(145%);
+  --lg-header-backdrop: blur(18px) saturate(145%);
+  --lg-header-sheen: rgba(255, 255, 255, 0.30);
+  --lg-card-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.08) 42%, rgba(255, 255, 255, 0.18) 100%);
+  --lg-rim-opacity: 0.65;
+  --lg-disp-c: rgba(100, 210, 255, 0.12);
+  --lg-disp-m: rgba(255, 130, 185, 0.10);
+}
+
+[data-theme="dark"] {
+  --lg-surface-bg: rgba(20, 22, 28, 0.62);
+  --lg-header-bg: rgba(18, 20, 26, 0.68);
+  --lg-border-color: rgba(255, 255, 255, 0.22);
+  --lg-rim-top: rgba(255, 255, 255, 0.36);
+  --lg-rim-bottom: rgba(0, 0, 0, 0.34);
+  --lg-header-sheen: rgba(255, 255, 255, 0.08);
+  --lg-card-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.01) 42%, rgba(255, 255, 255, 0.05) 100%);
+}
+
+/* ---------- Keep Butterfly masonry intact while preventing card borders from clipping ---------- */
+
+#recent-posts.masonry .recent-post-item {
+  box-sizing: border-box !important;
+}
+
+/* High-contrast readable text inside light-mode frosted glass cards over dark wallpapers */
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #recent-posts .recent-post-item,
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #aside-content .card-widget,
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #post,
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #archive,
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #page:not(.nc),
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #page.nc #article-container .shuoshuo-item,
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) .app-card {
+  color: #181c24;
+}
+
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #recent-posts .article-title,
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #aside-content .item-headline,
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #aside-content .author-info-name,
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #aside-content .card-info-data a,
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) .app-name {
+  color: #0f172a !important;
+}
+
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #recent-posts .article-meta-wrap,
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #recent-posts .article-meta-wrap a,
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #recent-posts .content,
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #aside-content .author-info-description,
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #aside-content .card-recent-post .aside-list-item .content time,
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) .app-desc {
+  color: #334155 !important;
+}
+
+/* Keep site header & footer text crisp white over dark wallpaper in light mode */
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #page-header.nav-fixed > #nav a,
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #page-header.not-top-img > #nav a {
+  color: #0f172a !important;
+}
+
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #footer,
+html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #footer a {
+  color: rgba(255, 255, 255, 0.92) !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Kill Butterfly's 4-second white-flash / fade-in animation ---------- */
+
+#web_bg,
+#web_bg.bg-animation,
+#page-header,
+#page-header.full_page {
+  animation: none !important;
+  -webkit-animation: none !important;
+  opacity: 1 !important;
+}
+
+html {
+  background-color: #101218;
+}
+
+body {
+  background: transparent !important;
+}
+
+#web_bg {
+  z-index: -1 !important;
+}
+
+/* ---------- Seamless full-page wallpaper (no gray veil, no color seam behind cards) ---------- */
+
+html.lg-customizer-active:not(.lg-disabled) #web_bg {
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+html.lg-customizer-active:not(.lg-disabled) #page-header.full_page {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html.lg-customizer-active:not(.lg-disabled) #page-header.full_page::before {
+  background-color: transparent !important;
+}
+
+html.lg-customizer-active:not(.lg-disabled) #footer {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html.lg-customizer-active:not(.lg-disabled) #footer::before {
+  background-color: transparent !important;
+}
+
+/* ---------- Full-width sticky header (flat sheet, vertical-only refraction, no bright hairline) ---------- */
+
+html.lg-customizer-active:not(.lg-disabled) #page-header.nav-fixed > #nav,
+html.lg-customizer-active:not(.lg-disabled) #page-header.not-top-img > #nav {
+  background-color: var(--lg-header-bg) !important;
+  background-image: linear-gradient(180deg, var(--lg-header-sheen) 0%, transparent 100%) !important;
+  -webkit-backdrop-filter: var(--lg-header-backdrop) !important;
+  backdrop-filter: var(--lg-header-backdrop) !important;
+  box-shadow: 0 1px 0 var(--lg-border-color) !important;
+}
+
+/* ---------- Rounded lens cards (clean border, NO muddy legacy shadows or blobs) ---------- */
+
+html.lg-customizer-active:not(.lg-disabled) #recent-posts .recent-post-item,
+html.lg-customizer-active:not(.lg-disabled) #aside-content .card-widget,
+html.lg-customizer-active:not(.lg-disabled) #post,
+html.lg-customizer-active:not(.lg-disabled) #archive,
+html.lg-customizer-active:not(.lg-disabled) #page:not(.nc),
+html.lg-customizer-active:not(.lg-disabled) #page.nc #article-container .shuoshuo-item,
+html.lg-customizer-active:not(.lg-disabled) .app-card {
+  box-sizing: border-box !important;
+  background-color: var(--lg-surface-bg) !important;
+  background-image: var(--lg-card-sheen) !important;
+  -webkit-backdrop-filter: var(--lg-card-backdrop) !important;
+  backdrop-filter: var(--lg-card-backdrop) !important;
+  border: 1px solid var(--lg-border-color) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top),
+    inset 0 -1px 0 var(--lg-rim-bottom),
+    inset 1px 0 0 var(--lg-disp-c),
+    inset -1px 0 0 var(--lg-disp-m),
+    0 8px 28px rgba(0, 0, 0, 0.12) !important;
+}
+
+[data-theme="dark"] html.lg-customizer-active:not(.lg-disabled) #recent-posts .recent-post-item,
+html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #recent-posts .recent-post-item,
+html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #aside-content .card-widget,
+html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #post,
+html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #archive,
+html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #page:not(.nc),
+html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #page.nc #article-container .shuoshuo-item,
+html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] .app-card {
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top),
+    inset 0 -1px 0 var(--lg-rim-bottom),
+    inset 1px 0 0 var(--lg-disp-c),
+    inset -1px 0 0 var(--lg-disp-m),
+    0 4px 18px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* ---------- Panel Backdrop & Drawer (anchored next to Butterfly #rightside) ---------- */
+
+.lg-panel-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 18, 24, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.lg-panel-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lg-panel {
+  position: fixed;
+  right: 58px;
+  bottom: 24px;
+  z-index: 10000;
+  width: min(364px, calc(100vw - 74px));
+  max-height: min(84vh, 720px);
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.92);
+  color: #1f2329;
+  font-size: 13px;
+  line-height: 1.45;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  opacity: 0;
+  transform: translateX(10px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lg-panel.is-open {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  pointer-events: auto;
+}
+
+[data-theme="dark"] .lg-panel {
+  background: rgba(27, 28, 32, 0.94);
+  color: #eef0f4;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 520px) {
+  .lg-panel {
+    right: 12px;
+    bottom: 68px;
+    width: calc(100vw - 24px);
+    transform: translateY(10px) scale(0.98);
+  }
+  .lg-panel.is-open {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.lg-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.lg-panel-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.lg-panel-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(128, 128, 128, 0.14);
+  color: inherit;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Live Interactive Lens Preview (exact LucentUI CUSTOM_LENS_SHADER on Canvas) ---------- */
+
+.lg-preview-stage {
+  position: relative;
+  width: 100%;
+  height: 144px;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  background: #14161a;
+  user-select: none;
+  touch-action: none;
+}
+
+.lg-preview-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.lg-preview-canvas:active {
+  cursor: grabbing;
+}
+
+.lg-preview-hint {
+  position: absolute;
+  left: 10px;
+  bottom: 7px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.42);
+  padding: 2px 8px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+/* ---------- Toggle Row ---------- */
+
+.lg-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(128, 128, 128, 0.08);
+  margin-bottom: 12px;
+}
+
+.lg-switch {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.lg-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.lg-switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.35);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.lg-switch-track::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lg-switch input:checked + .lg-switch-track {
+  background: #2563eb;
+}
+
+.lg-switch input:checked + .lg-switch-track::after {
+  transform: translateX(18px);
+}
+
+/* ---------- Style Selector ---------- */
+
+.lg-section-label {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.72;
+  margin: 10px 0 7px;
+}
+
+.lg-style-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.lg-style-btn {
+  padding: 9px 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  background: rgba(128, 128, 128, 0.06);
+  color: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.lg-style-btn:hover {
+  background: rgba(128, 128, 128, 0.12);
+}
+
+.lg-style-btn.is-active {
+  background: rgba(37, 99, 235, 0.14);
+  border-color: rgba(37, 99, 235, 0.55);
+  color: #1d4ed8;
+}
+
+[data-theme="dark"] .lg-style-btn.is-active {
+  background: rgba(96, 165, 250, 0.2);
+  border-color: rgba(96, 165, 250, 0.65);
+  color: #93c5fd;
+}
+
+.lg-style-spec {
+  font-size: 11.5px;
+  opacity: 0.72;
+  margin: 0 0 10px;
+}
+
+/* ---------- Custom Sliders (LucentUI exact semantic accents) ---------- */
+
+.lg-custom-box {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(128, 128, 128, 0.07);
+  margin-bottom: 12px;
+}
+
+.lg-custom-box.is-hidden {
+  display: none;
+}
+
+.lg-slider-row {
+  margin-bottom: 11px;
+}
+
+.lg-slider-row:last-child {
+  margin-bottom: 0;
+}
+
+.lg-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 12.5px;
+}
+
+.lg-slider-label {
+  font-weight: 600;
+}
+
+.lg-slider-val {
+  min-width: 58px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+}
+
+.lg-slider-val:hover,
+.lg-slider-val:focus {
+  outline: none;
+  border-color: rgba(128, 128, 128, 0.35);
+  background: rgba(128, 128, 128, 0.12);
+}
+
+.lg-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.28);
+  outline: none;
+  cursor: pointer;
+}
+
+.lg-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--lg-accent, #2563eb);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
+  cursor: pointer;
+}
+
+.lg-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--lg-accent, #2563eb);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
+  cursor: pointer;
+}
+
+.lg-slider-refraction { --lg-accent: #be451a; }
+.lg-slider-dispersion { --lg-accent: #007761; }
+.lg-slider-blur       { --lg-accent: #866400; }
+.lg-slider-highlight  { --lg-accent: #1f2329; }
+
+[data-theme="dark"] .lg-slider-refraction { --lg-accent: #ff875a; }
+[data-theme="dark"] .lg-slider-dispersion { --lg-accent: #41dab2; }
+[data-theme="dark"] .lg-slider-blur       { --lg-accent: #ffde65; }
+[data-theme="dark"] .lg-slider-highlight  { --lg-accent: #eef0f4; }
+
+.lg-custom-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.lg-btn-ghost,
+.lg-btn-primary {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+.lg-btn-ghost {
+  background: rgba(128, 128, 128, 0.14);
+  color: inherit;
+}
+
+.lg-btn-primary {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+/* ---------- Saved Presets ---------- */
+
+.lg-preset-form {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.lg-preset-input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 9px;
+  border: 1px solid rgba(128, 128, 128, 0.28);
+  background: rgba(255, 255, 255, 0.65);
+  color: inherit;
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+}
+
+[data-theme="dark"] .lg-preset-input {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.lg-preset-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.lg-preset-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(128, 128, 128, 0.08);
+  border: 1px solid transparent;
+}
+
+.lg-preset-item.is-active {
+  border-color: rgba(37, 99, 235, 0.55);
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.lg-preset-apply {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.lg-preset-meta {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.lg-preset-del {
+  border: none;
+  background: rgba(239, 68, 68, 0.14);
+  color: #dc2626;
+  border-radius: 7px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-theme="dark"] .lg-preset-del {
+  color: #f87171;
+}
+
+.lg-empty-hint {
+  font-size: 11.5px;
+  opacity: 0.65;
+  margin: 4px 0 0;
+}

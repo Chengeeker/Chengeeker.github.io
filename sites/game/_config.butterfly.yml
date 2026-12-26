@@ -100,7 +100,7 @@ footer_img: transparent
 # Website Background
 # Can set it to color, image URL or an array containing colors and/or image URLs
 # If an array is provided, a random background will be selected from the array on each load
-background: 
+background: https://img.infinitycm.top/file/bizhi.webp
 
 cover:
   # Disable the cover or not
@@ -1078,27 +1078,12 @@ css_prefix: true
 inject:
   head:
     - '<link rel="stylesheet" href="/game/css/game-link-icons.css">'
-    # Steam 玩家评价卡片（Hexo 标签外挂）
-    # Use an opaque sticky header and disable Butterfly's built-in blur.
-    - '<style>#page-header.nav-fixed > #nav, #page-header.not-top-img > #nav { background-color: var(--card-bg) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }</style>'
-    # Butterfly Glass is disabled. Uncomment its links and runtime to restore it.
-    # - <link rel="stylesheet" href="/butterfly-glass/css/glass-tokens.css">
-    # - <link rel="stylesheet" href="/butterfly-glass/css/glass-environment.css">
-    # - <link rel="stylesheet" href="/butterfly-glass/css/glass-core.css">
-    # - <link rel="stylesheet" href="/butterfly-glass/css/glass-optical.css">
-    # - <link rel="stylesheet" href="/butterfly-glass/css/glass-depth.css">
-    # - <link rel="stylesheet" href="/butterfly-glass/css/glass-archive.css">
-    # - <link rel="stylesheet" href="/butterfly-glass/css/glass-post.css">
-    # - <link rel="stylesheet" href="/butterfly-glass/css/glass-page.css">
-    # - <link rel="stylesheet" href="/butterfly-glass/css/glass-responsive.css">
-    # - <link rel="stylesheet" href="/butterfly-glass/css/glass-navbar.css">
-    # - <link rel="stylesheet" href="/butterfly-glass/css/glass-tag.css">
-    # - <link rel="stylesheet" href="/butterfly-glass/css/glass-toc.css">
-    # - <link rel="stylesheet" href="/butterfly-glass/css/glass-search.css">
-    # - <link rel="stylesheet" href="/butterfly-glass/css/glass-liquid.css">
+    # Standalone LucentUI Liquid Glass (shared module, subpath-prefixed for /game/)
+    - '<link rel="stylesheet" href="/game/butterfly-glass/css/glass-customizer.css">'
 
-  bottom: []
-    # - <script src="/butterfly-glass/js/glass-runtime.js"></script>
+  bottom:
+    - '<script src="/game/butterfly-glass/js/glass-customizer.js"></script>'
+
 
 
 # CDN Settings
