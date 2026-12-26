@@ -116,12 +116,14 @@ html.lg-customizer-active:not(.lg-disabled) #web_bg {
   background-attachment: fixed !important;
 }
 
-html.lg-customizer-active:not(.lg-disabled) #page-header.full_page {
+html.lg-customizer-active:not(.lg-disabled) #page-header.full_page,
+html.lg-customizer-active:not(.lg-disabled) #page-header.not-home-page {
   background-color: transparent !important;
   background-image: none !important;
 }
 
-html.lg-customizer-active:not(.lg-disabled) #page-header.full_page::before {
+html.lg-customizer-active:not(.lg-disabled) #page-header.full_page::before,
+html.lg-customizer-active:not(.lg-disabled) #page-header.not-home-page::before {
   background-color: transparent !important;
 }
 
