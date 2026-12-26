@@ -289,6 +289,7 @@
   platform: Hexo · Theme
   desc: 基于上游 Butterfly 5.7.3 的个人定制分支：内置无缝全页壁纸（去双重背景）、首帧防闪白、原生应用中心（分类折叠与排序）及图库加载修复。
   repo: https://github.com/Chengeeker/hexo-theme-butterfly
+  release: https://github.com/Chengeeker/hexo-theme-butterfly/releases/latest
   updated: "2026-12-26"
   stars: 0
   icon: fa-solid fa-palette
