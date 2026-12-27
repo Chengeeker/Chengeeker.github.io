@@ -94,8 +94,11 @@ html {
   background-color: #121212;
 }
 
-body {
-  background: transparent !important;
+body,
+#page-header,
+#page-header.full_page,
+#page-header.not-home-page {
+  background-color: transparent !important;
 }
 
 #web_bg {
