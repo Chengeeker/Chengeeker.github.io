@@ -79,11 +79,6 @@ html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #footer a {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
 }
 
-/* Smooth zero-flash cross-document navigation between / and /game/ */
-@view-transition {
-  navigation: auto;
-}
-
 /* ---------- Kill Butterfly's 4-second white-flash / fade-in animation ---------- */
 
 #web_bg,
@@ -96,7 +91,7 @@ html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #footer a {
 }
 
 html {
-  background-color: #101218;
+  background-color: #121212;
 }
 
 body {
