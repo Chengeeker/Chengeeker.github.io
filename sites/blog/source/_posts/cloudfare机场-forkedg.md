@@ -1,8 +1,8 @@
 ---
 title: 用 Cloudflare 搭建自己的节点管理面板-forkedg
-description: forkedg 项目介绍，以及 Cloudflare Pages、GitHub 部署和优选地址使用教程。
+description: forkedg v1.2.4 新版桌面端部署教程：Windows 管理节点和订阅，Cloudflare Pages 上传转发包，支持本机、局域网与域名 HTTPS 订阅。
 date: 2026-11-15
-updated: 2026-11-15
+updated: 2026-12-27
 categories:
   - Tutorials
 tags:
@@ -12,114 +12,115 @@ tags:
 cover: https://img.infinitycm.top/file/20260228133139199.webp
 ---
 
-之前写过一篇 edgetunnel 的部署教程。后来我基于这个项目做了自己的修改，加入了管理面板、在线优选、本地测速入口和 Windows 部署工具，整理成了 forkedg。这篇文章介绍目前版本的功能和部署方法。
+之前写过一篇 edgetunnel 的部署教程，后来我基于它整理出了 forkedg。**现在项目已经换成了新的部署架构**：管理面板移到了 Windows 本地客户端中运行，Cloudflare Pages 只负责轻量转发（也支持把生成好的订阅手动同步到云端，方便电脑关机后刷新）。这篇文章按最新 `v1.2.4` README 重新整理。
 
 #### 项目地址：https://github.com/Chengeeker/forkedg
 #### 上游项目：https://github.com/cmliu/edgetunnel
 
-> 本文按当前项目 README 整理，Cloudflare 界面可能更新，遇到菜单位置变化时以控制台和[项目文档](https://github.com/Chengeeker/forkedg)为准。
+> 本文按当前项目 README（v1.2.4）整理，Cloudflare 界面可能调整，遇到菜单位置变化时以控制台和[项目文档](https://github.com/Chengeeker/forkedg)为准。
 
-## 💡 这个项目有什么功能
+## 📥 下载 v1.2.4
 
-- Worker、登录页和管理面板放在同一个仓库中部署。
-- 支持 VLESS、Trojan、Shadowsocks 节点和订阅生成，可配置 ProxyIP 和链式代理。
-- 支持在线导入 IP、域名和网段，进行 HTTPS 初筛、批量测速和结果导入。
-- Windows 可安装 CFData-WEB 本地优选工具，也可以通过本地 mihomo 控制接口测试节点延迟。
-- 可选的 VPN Gate 链式订阅默认关闭，适用于支持相应配置的 mihomo / Clash Meta 客户端。
-
-网络表现会受到运营商、客户端、Cloudflare 和外部服务的影响，优选结果也会随时间变化。
-
-## ⚙️ 部署前准备
-
-准备好 Cloudflare 账号和 GitHub 账号，再将 [forkedg](https://github.com/Chengeeker/forkedg) Fork 到自己的 GitHub。需要自定义域名的话，还要准备一个自己能管理 DNS 的域名。
-
-下面介绍 Pages 连接 GitHub 的方式。Windows 用户也可以直接看后面的“一键部署”。两种方式的 KV 配置不同，按各自步骤填写即可。
-
-## 🛠 Pages + GitHub 部署
-
-### 1. 获取账号 ID 和 KV Token
-
-1. 打开 [Cloudflare 控制台](https://dash.cloudflare.com/)，选择目标账号，在 **Workers & Pages → 账号详情** 中复制 **Account ID**。不要复制域名的 Zone ID。
-2. 在 [API 令牌页面](https://dash.cloudflare.com/profile/api-tokens)创建令牌，选择目标账号，添加 **Workers KV Storage → Edit（Workers KV 存储 → 编辑）** 权限。
-3. 创建后复制令牌完整值，后面要作为加密变量保存。令牌和管理员密码不要上传到 GitHub，也不要发给别人。
-
-新版界面的具体点击位置可参考 [README 的 Token 教程](https://github.com/Chengeeker/forkedg#kv-api-token)。Token 需要属于 Pages 所在账号，并有该账号的 KV 权限。
-
-### 2. 创建 Pages 项目
-
-1. 在 **Workers & Pages** 中创建 Pages 项目，选择连接 Git，授权并选择自己 Fork 的仓库。
-2. 生产分支选 `main`，框架选 `None`，根目录使用仓库根目录。使用 V2 或更新的构建系统和 Node.js 20 及以上版本。
-3. 构建设置填写：
-
-| 项目 | 填写内容 |
+| 直接下载 | 使用方法 |
 | --- | --- |
-| 构建命令 | `node scripts/prepare-pages.cjs` |
-| 构建输出目录 | `dist` |
+| **[Windows x64 客户端 v1.2.4](https://github.com/Chengeeker/forkedg/releases/download/desktop-v1.2.4/forkedg-windows-x64.zip)** | 完整解压，进入 `forkedg` 文件夹，双击 `forkedg.exe` |
+| **[Cloudflare Pages 配套包 v1.2.4](https://github.com/Chengeeker/forkedg/releases/download/desktop-v1.2.4/forkedg-forward-pages.zip)** | 保留 ZIP，直接上传至 Pages。压缩包根目录只有 `_worker.js` |
 
-4. 在首次保存和部署之前，为生产环境添加下面四个变量：
+当前 Pages 配套包沿用 [1.2.1](https://github.com/Chengeeker/forkedg/releases/tag/desktop-v1.2.1) 的完整适配版（SHA-256 与该版一致），已经部署过该版本的站点只需更新 Windows 客户端。
 
-| 变量名 | 填写内容 | 类型 |
+首次使用 Pages 请下载以上两个包；更新站点时把 Pages ZIP 上传部署到原项目，保留原域名和 `UUID`（使用域名订阅时同时保留 `SUB_KEY` 和 `SUB_KV` 绑定）。
+
+相关链接：[版本说明](https://github.com/Chengeeker/forkedg/releases/tag/desktop-v1.2.4) · [SHA-256 校验值](https://github.com/Chengeeker/forkedg/releases/download/desktop-v1.2.4/SHA256SUMS.txt)
+
+## 🆕 新版和旧版 CMD / 网页版有什么区别
+
+**核心区别是管理面板在哪里运行、配置在哪里保存：**
+
+- **新版 Windows 客户端**：在电脑上管理站点、保存配置和生成订阅；配套 Pages 默认只负责转发连接。需要电脑关机后刷新订阅时，再手动同步一份订阅到云端。
+- **旧版网页管理版 / CMD 部署工具**：把完整网页版部署到 Cloudflare，在云端 `/admin` 管理站点，配置保存在云端 KV。
+
+两种方式下，手机都可以在电脑关机后继续使用已下载的有效配置。如果仍需保留云端 `/admin` 网页后台，请保留原部署，不要用桌面配套包覆盖它。
+
+## 🌐 先选订阅方式
+
+| 使用场景 | 在「节点与订阅」中选择 | 客户端刷新时读取什么 |
 | --- | --- | --- |
-| `ADMIN` | 自己设置的后台密码 | 建议加密 |
-| `CLOUDFLARE_ACCOUNT_ID` | 前面复制的账号 ID | 普通文本 |
-| `CLOUDFLARE_API_TOKEN` | 前面创建的 KV Token 完整值 | 加密 / Secret |
-| `KV_NAMESPACE_NAME` | 固定的存储名称，例如 `forkedg-myproject-production-KV` | 普通文本 |
+| 在运行面板的电脑上使用 | 本机 | 当前电脑上的配置，地址以 `http://127.0.0.1:13337/` 开头 |
+| 手机、平板和电脑在同一局域网 | 局域网 | 当前电脑上的配置，同网设备可以共用链接 |
+| 手机在外面，或电脑经常关机 | 域名 HTTPS | 云端最后一次成功同步的订阅 |
 
-存储名称由自己填写，首次不需要提前创建。以后更新项目或更换域名时继续使用同一个名称。**如果已经有需要保留的 KV 数据，用 `KV_NAMESPACE_ID` 填原命名空间 ID，替代 `KV_NAMESPACE_NAME`。** 两者同时填写时 ID 优先。
+本机和局域网链接需要电脑在线且面板已登录才能刷新；域名链接可独立刷新，但本地修改后需要手动同步一次。
 
-5. 检查完成后点击保存并部署，等待构建成功。程序会在首次通过鉴权读取后台配置时创建或复用 KV。已有原生 `KV` 绑定时优先使用原绑定。
-6. 需要自定义域名时，在 Pages 项目的 **自定义域** 中添加，例如 `proxy.example.com`，按控制台提示配置 DNS，并等待证书生效。
-7. 打开 `https://你的部署域名/admin`，输入 `ADMIN` 密码。修改一项设置并保存，重新打开页面，确认配置仍然存在。
+## 💻 启动 Windows 客户端
 
-如果已有项目以前只填了 `ADMIN`，补齐上述账号 ID、Token 和存储名称或 ID 后，还需要触发一次新部署。不要把普通文本变量命名为 `KV` 来代替原生绑定。详细步骤见[已有项目补救说明](https://github.com/Chengeeker/forkedg#existing-pages-recovery)。
+- **桌面版**：自带运行环境、`CFData-WEB` 本地优选工具和订阅转换器。解压后保留 `resources` 和 DLL 文件，日常只需双击 `forkedg.exe`。
+- **浏览器兼容版**：供已有本地配置的用户使用。先退出桌面版，再用原 Windows 账户运行 `forkedg-browser.exe`，通过默认浏览器管理同一份配置（两个入口不要同时运行，结束时点「桌面管理 → 停止兼容版」）。兼容入口需要 PowerShell 7 和带有效签名的 Node.js 24 及以上，详见[浏览器兼容说明](https://github.com/Chengeeker/forkedg/blob/main/docs/windows-desktop.md#windows-桌面窗口打不开时)。
 
-## 🪟 Windows 一键部署
+## 🛠 新建 Pages 站点
 
-1. 下载 [Pages-Deploy-Windows.zip](https://github.com/Chengeeker/forkedg/releases/download/pages-deploy-v1.0.1/Pages-Deploy-Windows.zip)，完整解压后双击 `redeploy-pages.cmd`。
-2. 输入 `1` 创建新项目，输入 `2` 再次部署已有项目。项目名填写 Cloudflare 控制台中的名称，不带网址。
-3. 首次使用按提示填写账号 ID 和部署 Token。初次创建需要 **Cloudflare Pages 编辑**和 **Workers KV Storage 编辑**权限，并按提示填写 GitHub 仓库、分支和后台密码。GitHub 仓库需要提前在 Cloudflare 完成授权。
-4. 初次部署会创建或复用 KV 并添加原生绑定。再次部署时脚本备份配置、保留原 KV，解除自定义域名关联后删除并重建项目，再恢复域名。检查屏幕显示的目标后，在最后一步直接回车确认。
+1. 打开 Cloudflare 控制台的 **Workers 和 Pages**，创建一个[直接上传（Direct Upload）项目](https://developers.cloudflare.com/pages/get-started/direct-upload/)，上传 `forkedg-forward-pages.zip`。记下分配的生产域名（如 `example.pages.dev`），也可绑定自定义域名。
+2. 打开 `forkedg.exe`，选择 **桌面管理 → 添加配置 → 新建配置**。填写配置名称、实际域名（只填主机名，如 `example.pages.dev`）和本地管理密码。保留「为新站点生成 UUID」，点击「创建并前往登录」。
+3. 登录后回到「桌面管理」，点击 **复制 UUID**。在 Cloudflare Pages 项目的 **设置 → 变量和机密**（生产环境）新增名为 `UUID` 的机密，粘贴刚才复制的值。本地管理密码无需上传。
+4. 保存后用同一个 ZIP 重新创建一次生产部署，让变量生效。
 
-> 再次部署期间服务会中断，旧部署历史和部署挂钩不会保留，域名证书可能需要等待。不要提前手动删除原项目或 KV。已有加密变量无法从 Cloudflare 读回，需要提供原值或使用本机已保存的备份。
+> 只用本机或局域网订阅时，云端配置到这里就完成了。如需使用域名 HTTPS 订阅（电脑关机也能刷新），可以把下面 `SUB_KEY` 和 `SUB_KV` 一起配好再重新部署。
+>
+> 注意：仓库根目录的 `_worker.js` 用于完整网页版，桌面版请使用配套的 `forkedg-forward-pages.zip`。
 
-脚本说明、权限和中断恢复方法见 [Windows 部署教程](https://github.com/Chengeeker/forkedg/blob/main/docs/pages-redeploy.md)。
+## 🔄 接入已有站点
 
-## 🔑 首次使用和订阅
+如果已经在用旧版站点，打开 **桌面管理 → 添加配置**，按手头的资料选择入口：
 
-进入 `/admin` 后检查协议、传输方式和订阅设置，再通过“获取节点链接”复制适合客户端的订阅。保存设置后，还要在客户端更新订阅。
+| 已有资料 | 操作 |
+| --- | --- |
+| 正在使用的域名和 UUID | 选「新建配置」，取消「为新站点生成 UUID」，填入原域名和原 UUID（v4） |
+| 旧网页版的 Cloudflare KV | 选「从 KV 导入」，填入账户 ID、旧命名空间 ID 和只读令牌，设置本地管理密码 |
+| `config.json` 或 KV 导出文件 | 选「从文件导入」，核对域名、UUID 和优选地址 |
+| 桌面版 `.fkg` 加密备份 | 选「恢复备份」，用备份口令恢复成新配置，再用原管理密码登录 |
 
-需要使用自己整理的地址时，将优选订阅模式切换为 **自定义订阅（支持汇聚订阅）**，检查“自定义优选地址”并保存。随机优选模式不会按这份自定义列表下发节点。客户端也需要支持你选择的协议、传输方式和 ECH 等参数。
+从 KV 导入只需 `Workers KV Storage Read` 权限，程序只读取 `config.json` 和可选的 `ADD.txt`，不会改写旧 KV，也不保存令牌。
 
-订阅转换可能使用外部转换服务，节点连接参数会交给该服务处理，使用前请确认来源可信。
+## 📱 保存节点并导入手机
 
-## 🚀 优选 IP 和域名
+1. 在 **优选订阅生成** 中检查节点。如果想用自己填写或测速选出的地址，先把「优选订阅模式」设为 **自定义订阅**，核对「自定义优选」列表后点击 **保存节点**。
+2. 打开 **节点与订阅**，按场景选择「本机」「局域网」或「域名 HTTPS」。
+3. 找到 **Clash / Mihomo 订阅**、**sing-box 订阅** 或 **Base64 订阅**，点击 **复制订阅**。
+4. 在手机客户端选择「从 URL 添加 / 远程订阅」粘贴链接并更新，确认节点出现且可连接即可。
 
-### 在线优选
+> 局域网订阅为 HTTP 明文传输，请仅在可信网络使用；链接中含电脑局域网 IP（不要换成手机 IP）和下载令牌，请妥善保管。
 
-在管理面板打开“在线优选 IP”，选择“自定义 IP / 域名”，每行输入一个地址，例如 `example.com:443#备注`。也支持 IP、CIDR 和地址区间。点击 **HTTPS 初筛**，再对结果执行 **一键测速**，勾选需要的结果并点击 **导入到优选列表**。
+### 电脑关机后通过域名刷新（可选）
 
-导入后还需要在管理面板检查列表、选择自定义订阅模式并保存，然后在客户端更新订阅。在线服务测得的数值反映当时的测试路径，不能直接等同于实际代理连接的速度和稳定性。
+1. 在 **节点与订阅 → 域名 HTTPS** 确认订阅域名，展开 **首次配置 Cloudflare Pages**，点击 **复制 SUB_KEY**。
+2. 在配套 Pages 项目的生产环境保留原 `UUID`，新增机密 `SUB_KEY` 并粘贴刚才的值。
+3. 创建或选择一个 Workers KV 命名空间，在项目 **设置 → 绑定** 中添加 [KV 命名空间绑定](https://developers.cloudflare.com/pages/functions/bindings/)，变量名填 `SUB_KV`。保存后重新部署配套包。
+4. 回到桌面版确认节点已保存，点击 **同步到云端**。首次成功后复制「域名 HTTPS」下对应格式的链接导入手机。
 
-### Windows 本地优选
+以后每次修改按 **保存节点 → 同步到云端 → 客户端刷新** 的顺序操作即可。
 
-下载 [CFData 本地优选包](https://github.com/Chengeeker/forkedg/releases/download/local-cfdata-v1.0.0/CFData-Local-Windows-1.0.0.zip)，解压并运行 `install.cmd`。安装后可以从面板的“本地优选IP”入口打开本机页面。完成测速后，将结果**手动复制**到面板中的自定义优选地址，保存并更新订阅。
+## 💾 备份与升级
 
-项目还提供“本地 Clash 实测”，需要本机运行 mihomo 并配置 external-controller 接口及允许的网页来源。它用于检测节点延迟，与在线下载测速是不同的测试。不要将本机控制接口开放到公网。
+- **备份**：在 **桌面管理 → 创建加密备份** 设置至少 8 位独立口令，保存 `.fkg` 文件（包含管理密码、密钥和日志），口令与文件分开保管。
+- **升级**：先退出旧版，将新压缩包完整解压到新目录，用原 Windows 账户登录并验证订阅与连接，确认无误前保留旧目录以便回退。详细说明见[桌面版完整指南](https://github.com/Chengeeker/forkedg/blob/main/docs/windows-desktop.md)。
 
-## ❓常见问题
+## ❓ 常见问题
 
-**首页显示 404**：未设置 `URL` 时属于预期行为，后台入口是 `/admin`。
+| 现象 | 排查方向 |
+| --- | --- |
+| 局域网导入一直转圈 | 确认链接不是 `127.0.0.1`；点「刷新网卡」选择与手机 Wi-Fi 同网段的电脑网卡，IP 变化后重新复制链接 |
+| 开 VPN 后无法刷新 | 在手机 VPN 客户端允许访问局域网，检查访客 Wi-Fi 与设备隔离；无法直连时改用域名链接 |
+| 同网设备仍然超时 | 检查 Windows 防火墙入站规则，仅允许可信子网访问 `forkedg.exe` 对应网卡的 TCP `13337` |
+| 浏览器访问云端 `/admin` 报 404 | 桌面配套包只提供转发和可选域名订阅，请从 Windows 客户端进入管理面板 |
+| 域名同步报 401 / 404 / 405 | 401 核对域名、`UUID`、`SUB_KEY` 和电脑时间；404 / 405 核对目标域名和部署包是否支持同步 |
+| 域名同步报 503 | 检查生产环境的 `UUID`、`SUB_KEY` 与 `SUB_KV` 绑定，确认修改后已重新部署 |
+| 已经导入，但关机后无法连接 | 检查手机是否保留上次下载的节点，再核对转发域名、`UUID` 与云端部署状态 |
 
-**提示没有配置持久化存储**：检查生产环境是否配置了原生 `KV`，或者手动部署所需的账号 ID、加密 Token、存储名称 / ID 是否齐全。补充变量后需要新部署。
+## 📚 其他部署方式
 
-**保存失败或出现 503**：查看错误文字，核对 Token 权限、账号和有效期。不要为了排错删除原 KV，避免丢失配置。
+- **网页管理版**：保留原来的 [Pages + GitHub 部署与环境变量说明](https://github.com/Chengeeker/forkedg/blob/main/docs/web-deployment.md)。
+- **Windows CMD 部署工具**：用于网页版部署，详见[CMD 部署说明](https://github.com/Chengeeker/forkedg/blob/main/docs/pages-redeploy.md)（更新桌面版无需运行）。
+- **Workers / 分离部署**：普通 Worker 独立转发入口见[桌面版指南](https://github.com/Chengeeker/forkedg/blob/main/docs/windows-desktop.md#从空白站点开始)，分离部署见 [split-deployment.md](https://github.com/Chengeeker/forkedg/blob/main/docs/split-deployment.md)。
 
-**优选结果已导入但订阅没有变化**：确认切换到自定义订阅模式、保存设置，并在客户端更新订阅。
+## 📌 来源与许可
 
-**收到 CPU 超限通知**：Cloudflare 免费套餐对单次 Worker 调用有 CPU 时间限制。检查项目的 Functions Metrics 和日志，区分 CPU 超限、请求数量和其他错误。项目优化可以减少部分开销，实际效果仍取决于请求和使用情况。[Cloudflare 限制说明](https://developers.cloudflare.com/workers/platform/limits/#cpu-time)
-
-## 📌 更新和项目来源
-
-Pages 连接的是自己的 GitHub 仓库。同步代码后，检查 Cloudflare 的新部署是否成功，再在客户端更新订阅。保留原来的 KV 名称或 ID，避免误用新的空存储。
-
-forkedg 基于 [cmliu/edgetunnel](https://github.com/cmliu/edgetunnel) 修改，Worker 与网页代码使用 GPL-2.0。功能说明、更新记录和许可证以 [项目仓库](https://github.com/Chengeeker/forkedg)为准。
+forkedg 基于 [cmliu/edgetunnel](https://github.com/cmliu/edgetunnel) 修改。桌面应用、Worker 和网页源码采用 GPL-2.0，独立的 `local-cfdata` 启动器采用 GPL-3.0-or-later。功能说明、更新记录和许可证以[项目仓库](https://github.com/Chengeeker/forkedg)为准。
