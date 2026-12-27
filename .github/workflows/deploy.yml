@@ -3,6 +3,9 @@ name: Build & Deploy Unified Site
 on:
   push:
     branches: [main]
+  schedule:
+    # Daily at 01:00 UTC (09:00 Asia/Shanghai) to keep apps center metadata fresh
+    - cron: '0 1 * * *'
   workflow_dispatch:
 
 permissions:
@@ -41,6 +44,11 @@ jobs:
           key: game-ratings-cache-${{ github.run_id }}
           restore-keys: |
             game-ratings-cache-
+
+      - name: Sync GitHub metadata for apps center
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run sync:apps
 
       - name: Build unified site (blog -> /, game -> /game/)
         run: npm run build

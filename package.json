@@ -7,6 +7,7 @@
     "build:blog": "node scripts/build.mjs blog",
     "build:game": "node scripts/build.mjs game",
     "build": "node scripts/build.mjs all",
+    "sync:apps": "node scripts/sync-apps.mjs",
     "preview": "node scripts/preview.mjs",
     "clean": "node -e \"const fs=require('node:fs'); ['dist','sites/blog/public','sites/game/public','sites/blog/db.json','sites/game/db.json'].forEach(p=>fs.rmSync(p,{recursive:true,force:true}));\""
   }
