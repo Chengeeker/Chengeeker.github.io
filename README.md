@@ -58,7 +58,6 @@
 
 2. **同域静态资源 & 零闪屏背景**
    - 常用前端库（Font Awesome、pjax、medium-zoom、typed.js、infinitegrid、instant.page）已本地化到 `/vendor/`，减少对第三方 CDN 的额外 TLS 握手。
-   - 图片源文件存放在 GitHub 仓库 `Chengeeker/blogimg`，通过纯静态 Cloudflare Pages 加速分发（`https://img.infinitycm.top/file/...`），配合 `_headers` 设置长效强缓存（无 Workers / Functions，不消耗免费 CPU 额度）。
    - 两站通过 `inject.head` 直接在 `html` 上铺设各自壁纸并将 Butterfly 默认 `#page-header` 的纯蓝底色（`#49b1f5`）覆盖为透明，避免跨站切换或首屏加载时闪白/闪蓝。
 
 3. **应用中心自动同步（`scripts/sync-apps.mjs`）**
@@ -71,7 +70,6 @@
 
 4. **关联模块**
    - 自定义主题分支：[Chengeeker/hexo-theme-butterfly](https://github.com/Chengeeker/hexo-theme-butterfly)
-   - 图床仓库：`Chengeeker/blogimg`（`https://img.infinitycm.top`，纯静态 Cloudflare Pages）
 
 ---
 
