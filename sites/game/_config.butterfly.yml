@@ -1082,9 +1082,11 @@ inject:
     - '<link rel="stylesheet" href="/game/css/game-link-icons.css">'
     # Standalone LucentUI Liquid Glass (shared module, subpath-prefixed for /game/)
     - '<link rel="stylesheet" href="/game/butterfly-glass/css/glass-customizer.css">'
+    - '<link rel="stylesheet" href="/game/mobile-ui/mobile-ui.css">'
 
   bottom:
     - '<script src="/game/butterfly-glass/js/glass-customizer.js"></script>'
+    - '<script src="/game/mobile-ui/mobile-ui.js" defer></script>'
 
 
 

@@ -242,8 +242,11 @@ html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] .app-card {
 @media (max-width: 520px) {
   .lg-panel {
     right: 12px;
-    bottom: 68px;
+    bottom: calc(68px + env(safe-area-inset-bottom));
     width: calc(100vw - 24px);
+    max-height: min(76dvh, 660px);
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
     transform: translateY(10px) scale(0.98);
   }
   .lg-panel.is-open {
@@ -638,4 +641,150 @@ html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] .app-card {
   font-size: 11.5px;
   opacity: 0.65;
   margin: 4px 0 0;
+}
+
+/* ---------- Mobile Liquid Glass Integration (Sidebar, TOC, Search, Bg Fix) ---------- */
+
+@media (max-width: 768px) {
+  /* #web_bg is already position: fixed; fixed attachment only triggers mobile repaint jank */
+  html.lg-customizer-active:not(.lg-disabled) #web_bg {
+    background-attachment: scroll !important;
+  }
+
+  /* Mobile Sidebar Drawer as a LucentUI Liquid Glass surface */
+  html.lg-customizer-active:not(.lg-disabled) #sidebar #sidebar-menus {
+    background-color: var(--lg-surface-bg) !important;
+    background-image: var(--lg-card-sheen) !important;
+    -webkit-backdrop-filter: var(--lg-card-backdrop) !important;
+    backdrop-filter: var(--lg-card-backdrop) !important;
+    border-left: 1px solid var(--lg-border-color) !important;
+    box-shadow:
+      inset 1px 0 0 var(--lg-rim-top),
+      inset 0 1px 0 var(--lg-rim-top),
+      inset 0 -1px 0 var(--lg-rim-bottom),
+      -12px 0 36px rgba(0, 0, 0, 0.22) !important;
+  }
+
+  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #sidebar #sidebar-menus {
+    box-shadow:
+      inset 1px 0 0 var(--lg-rim-top),
+      inset 0 1px 0 var(--lg-rim-top),
+      inset 0 -1px 0 var(--lg-rim-bottom),
+      -12px 0 40px rgba(0, 0, 0, 0.48) !important;
+  }
+
+  /* Remove redundant nested solid box inside the glass drawer */
+  html.lg-customizer-active:not(.lg-disabled) #sidebar #sidebar-menus .menus_items {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* Crisp readable text — Light Mode */
+  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #sidebar #sidebar-menus {
+    color: #1e293b;
+  }
+
+  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #sidebar #sidebar-menus .site-data .length-num,
+  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #sidebar #sidebar-menus .mui-drawer-close {
+    color: #0f172a !important;
+  }
+
+  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #sidebar #sidebar-menus .site-data .headline,
+  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #sidebar #sidebar-menus .mui-drawer-hint {
+    color: #334155 !important;
+  }
+
+  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #sidebar #sidebar-menus .site-page {
+    color: #1e293b !important;
+  }
+
+  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #sidebar #sidebar-menus .site-page.mui-active {
+    color: #1d6fc2 !important;
+  }
+
+  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #sidebar #sidebar-menus .mui-drawer-close {
+    background: rgba(15, 23, 42, 0.08);
+  }
+
+  /* Crisp readable text — Dark Mode */
+  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #sidebar #sidebar-menus {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #sidebar #sidebar-menus .site-data .length-num,
+  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #sidebar #sidebar-menus .site-page,
+  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #sidebar #sidebar-menus .mui-drawer-close {
+    color: rgba(255, 255, 255, 0.92) !important;
+  }
+
+  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #sidebar #sidebar-menus .site-data .headline,
+  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #sidebar #sidebar-menus .mui-drawer-hint {
+    color: rgba(255, 255, 255, 0.68) !important;
+  }
+
+  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #sidebar #sidebar-menus .site-page.mui-active {
+    color: #7cc4fa !important;
+  }
+
+  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #sidebar #sidebar-menus .mui-drawer-close {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  /* Mobile Search Dialog */
+  html.lg-customizer-active:not(.lg-disabled) #local-search .search-dialog {
+    background-color: var(--lg-surface-bg) !important;
+    background-image: var(--lg-card-sheen) !important;
+    -webkit-backdrop-filter: var(--lg-card-backdrop) !important;
+    backdrop-filter: var(--lg-card-backdrop) !important;
+  }
+
+  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #local-search .search-dialog,
+  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #local-search .search-dialog a,
+  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #local-search .search-result-stats {
+    color: #1e293b;
+  }
+
+  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #local-search .local-search-input input {
+    background: rgba(255, 255, 255, 0.62) !important;
+    color: #0f172a !important;
+  }
+
+  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #local-search .search-dialog,
+  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #local-search .search-dialog a,
+  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #local-search .search-result-stats {
+    color: rgba(255, 255, 255, 0.90);
+  }
+
+  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #local-search .local-search-input input {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Mobile TOC Floating Card */
+  html.lg-customizer-active:not(.lg-disabled) #aside-content #card-toc {
+    background-color: var(--lg-surface-bg) !important;
+    background-image: var(--lg-card-sheen) !important;
+    -webkit-backdrop-filter: var(--lg-card-backdrop) !important;
+    backdrop-filter: var(--lg-card-backdrop) !important;
+    border: 1px solid var(--lg-border-color) !important;
+    border-radius: 18px !important;
+    box-shadow:
+      inset 0 1px 0 var(--lg-rim-top),
+      inset 0 -1px 0 var(--lg-rim-bottom),
+      0 14px 36px rgba(0, 0, 0, 0.24) !important;
+  }
+
+  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #aside-content #card-toc,
+  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #aside-content #card-toc .item-headline,
+  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #aside-content #card-toc .toc-link:not(.active) {
+    color: #1e293b !important;
+  }
+
+  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #aside-content #card-toc,
+  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #aside-content #card-toc .item-headline,
+  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #aside-content #card-toc .toc-link:not(.active) {
+    color: rgba(255, 255, 255, 0.88) !important;
+  }
 }

@@ -24,6 +24,10 @@ function syncShared(siteDir, label) {
   if (fs.existsSync(glassSrc)) {
     copyDir(glassSrc, path.join(siteDir, 'source', 'butterfly-glass'))
   }
+  const mobileUiSrc = path.join(sharedDir, 'mobile-ui')
+  if (fs.existsSync(mobileUiSrc)) {
+    copyDir(mobileUiSrc, path.join(siteDir, 'source', 'mobile-ui'))
+  }
   const swRefreshSrc = path.join(sharedDir, 'cache-refresh', 'workbox-refresh-once.js')
   if (fs.existsSync(swRefreshSrc)) {
     fs.copyFileSync(swRefreshSrc, path.join(siteDir, 'source', 'workbox-refresh-once.js'))
@@ -72,6 +76,10 @@ if (target === 'all' || target === 'game') {
 const vendorSrc = path.join(sharedDir, 'vendor')
 if (fs.existsSync(vendorSrc)) {
   copyDir(vendorSrc, path.join(distDir, 'vendor'))
+  // Game stack has root: /game/, so Butterfly prefixes /vendor/* to /game/vendor/*
+  if (fs.existsSync(path.join(distDir, 'game'))) {
+    copyDir(vendorSrc, path.join(distDir, 'game', 'vendor'))
+  }
 }
 
 // Copy Cloudflare Pages headers config (static asset caching)
