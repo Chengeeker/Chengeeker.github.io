@@ -214,7 +214,7 @@ reward:
   enable: true
   text:
   QR_code:
-     - img: https://cdn.jsdelivr.net/gh/Chengeeker/picgo/img/20260209091750066.webp
+     - img: https://img.infinitycm.top/file/20260209091750066.webp
        link: https://mp.weixin.qq.com/s/O5jzeMnp2JzfvNo2j1DMfg
        text: 公众号打赏
     # - img: /img/alipay.jpg

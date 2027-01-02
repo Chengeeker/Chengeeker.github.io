@@ -1012,3 +1012,51 @@ html[data-theme='dark'], html.dark, body.dark {
     background: var(--aplayer-glass-bg-lrc) !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Sync with Butterfly Glass (LucentUI Liquid Glass customizer) when active
+   Exact 1:1 visual parity with Butterfly cards (.recent-post-item / .card-widget)
+   -------------------------------------------------------------------------- */
+html.lg-customizer-active:not(.lg-disabled) {
+  --aplayer-glass-bg: var(--lg-surface-bg);
+  --aplayer-glass-bg-card: var(--lg-surface-bg);
+  --aplayer-glass-bg-lrc: var(--lg-surface-bg);
+  --aplayer-glass-border: var(--lg-border-color);
+  --aplayer-glass-specular:
+    inset 0 1px 0 var(--lg-rim-top),
+    inset 0 -1px 0 var(--lg-rim-bottom),
+    inset 1px 0 0 var(--lg-disp-c),
+    inset -1px 0 0 var(--lg-disp-m);
+  --aplayer-glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+  --aplayer-glass-filter: var(--lg-card-backdrop);
+  --aplayer-glass-fixed-filter: var(--lg-card-backdrop);
+  --aplayer-glass-list-filter: var(--lg-card-backdrop);
+  --aplayer-glass-lrc-filter: var(--lg-card-backdrop);
+}
+
+html.lg-customizer-active:not(.lg-disabled)[data-theme='dark'] {
+  --aplayer-glass-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+}
+
+html.lg-customizer-active:not(.lg-disabled) .aplayer:not(.aplayer-fixed),
+html.lg-customizer-active:not(.lg-disabled) .aplayer.aplayer-fixed .aplayer-body,
+html.lg-customizer-active:not(.lg-disabled) .aplayer.aplayer-fixed .aplayer-list,
+html.lg-customizer-active:not(.lg-disabled) .aplayer.aplayer-fixed .aplayer-lrc {
+  background-color: var(--lg-surface-bg) !important;
+  background-image: var(--lg-card-sheen) !important;
+  border: 1px solid var(--lg-border-color) !important;
+  -webkit-backdrop-filter: var(--lg-card-backdrop) !important;
+  backdrop-filter: var(--lg-card-backdrop) !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top),
+    inset 0 -1px 0 var(--lg-rim-bottom),
+    inset 1px 0 0 var(--lg-disp-c),
+    inset -1px 0 0 var(--lg-disp-m),
+    var(--aplayer-glass-shadow) !important;
+}
+
+html.lg-customizer-active:not(.lg-disabled) .aplayer:not(.aplayer-fixed),
+html.lg-customizer-active:not(.lg-disabled) .aplayer.aplayer-fixed:not(.aplayer-docked-left):not(.aplayer-docked-right) .aplayer-body,
+html.lg-customizer-active:not(.lg-disabled) .aplayer.aplayer-fixed .aplayer-list {
+  border-radius: 18px !important;
+}
