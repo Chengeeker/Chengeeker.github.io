@@ -1076,7 +1076,7 @@ inject:
     - '<link rel="stylesheet" href="/css/apps-center.css">'
     # Standalone LucentUI Liquid Glass (NO legacy butterfly-glass overlays)
     - '<link rel="stylesheet" href="/butterfly-glass/css/glass-customizer.css?v=2">'
-    - '<link rel="stylesheet" href="/mobile-ui/mobile-ui.css?v=2">'
+    - '<link rel="stylesheet" href="/mobile-ui/mobile-ui.css?v=3">'
 
   bottom:
     - '<script src="/butterfly-glass/js/glass-customizer.js?v=2"></script>'

@@ -91,6 +91,8 @@ html.mui-scroll-lock body {
     border-radius: 22px 0 0 22px;
     overflow-x: hidden;
     overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     box-sizing: border-box;
@@ -98,6 +100,12 @@ html.mui-scroll-lock body {
     transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1) !important;
     will-change: transform;
     box-shadow: -10px 0 32px rgba(0, 0, 0, 0.22);
+  }
+
+  #sidebar #sidebar-menus::-webkit-scrollbar {
+    width: 0 !important;
+    height: 0 !important;
+    display: none !important;
   }
 
   #sidebar #sidebar-menus.open {
@@ -208,7 +216,20 @@ html.mui-scroll-lock body {
   }
 
   #sidebar #sidebar-menus .menus_items .menus_item_child {
+    overflow: hidden;
     padding-left: 16px;
+    transform: none !important;
+    transition: max-height 0.22s ease, opacity 0.18s ease;
+  }
+
+  #sidebar #sidebar-menus .menus_items .site-page.group:not(.hide) + .menus_item_child {
+    max-height: 480px;
+    opacity: 1;
+  }
+
+  #sidebar #sidebar-menus .menus_items .site-page.group.hide + .menus_item_child {
+    max-height: 0;
+    opacity: 0;
   }
 
   #sidebar #sidebar-menus .menus_items .menus_item_child .site-page.child {
