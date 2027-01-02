@@ -684,13 +684,11 @@ html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] .app-card {
     color: #1e293b;
   }
 
-  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #sidebar #sidebar-menus .site-data .length-num,
-  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #sidebar #sidebar-menus .mui-drawer-close {
+  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #sidebar #sidebar-menus .site-data .length-num {
     color: #0f172a !important;
   }
 
-  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #sidebar #sidebar-menus .site-data .headline,
-  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #sidebar #sidebar-menus .mui-drawer-hint {
+  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #sidebar #sidebar-menus .site-data .headline {
     color: #334155 !important;
   }
 
@@ -702,32 +700,22 @@ html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] .app-card {
     color: #1d6fc2 !important;
   }
 
-  html.lg-customizer-active:not(.lg-disabled):not([data-theme="dark"]) #sidebar #sidebar-menus .mui-drawer-close {
-    background: rgba(15, 23, 42, 0.08);
-  }
-
   /* Crisp readable text — Dark Mode */
   html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #sidebar #sidebar-menus {
     color: rgba(255, 255, 255, 0.92);
   }
 
   html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #sidebar #sidebar-menus .site-data .length-num,
-  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #sidebar #sidebar-menus .site-page,
-  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #sidebar #sidebar-menus .mui-drawer-close {
+  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #sidebar #sidebar-menus .site-page {
     color: rgba(255, 255, 255, 0.92) !important;
   }
 
-  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #sidebar #sidebar-menus .site-data .headline,
-  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #sidebar #sidebar-menus .mui-drawer-hint {
+  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #sidebar #sidebar-menus .site-data .headline {
     color: rgba(255, 255, 255, 0.68) !important;
   }
 
   html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #sidebar #sidebar-menus .site-page.mui-active {
     color: #7cc4fa !important;
-  }
-
-  html.lg-customizer-active:not(.lg-disabled)[data-theme="dark"] #sidebar #sidebar-menus .mui-drawer-close {
-    background: rgba(255, 255, 255, 0.12);
   }
 
   /* Mobile Search Dialog */

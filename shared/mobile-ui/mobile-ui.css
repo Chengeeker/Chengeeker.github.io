@@ -45,7 +45,6 @@ html.mui-scroll-lock body {
 
 /* ---------- 3. Desktop-safe defaults for injected helpers ---------- */
 
-.mui-drawer-header,
 .mui-toc-mask {
   display: none;
 }
@@ -114,57 +113,11 @@ html.mui-scroll-lock body {
     animation: none !important;
   }
 
-  /* Minimal header row with right-aligned close button */
-  .mui-drawer-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 14px 4px 18px;
-    min-height: 38px;
-  }
-
-  .mui-drawer-hint {
-    font-size: 11px;
-    letter-spacing: 0.02em;
-    opacity: 0.55;
-    user-select: none;
-    pointer-events: none;
-  }
-
-  .mui-drawer-close {
-    width: 36px;
-    height: 36px;
-    border-radius: 999px;
-    border: none;
-    padding: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    line-height: 1;
-    background: rgba(128, 128, 128, 0.14);
-    color: var(--font-color);
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition: background-color 0.14s ease, transform 0.12s ease;
-  }
-
-  .mui-drawer-close:active {
-    transform: scale(0.92);
-    background: rgba(128, 128, 128, 0.24);
-  }
-
-  .mui-drawer-close svg {
-    width: 16px;
-    height: 16px;
-    display: block;
-  }
-
   /* Compact avatar & site stats */
   #sidebar #sidebar-menus > .avatar-img {
     width: 72px;
     height: 72px;
-    margin: 2px auto 12px;
+    margin: 18px auto 14px;
     border-radius: 50%;
     box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22), 0 6px 16px rgba(0, 0, 0, 0.18);
   }
@@ -172,7 +125,9 @@ html.mui-scroll-lock body {
   #sidebar #sidebar-menus .site-data {
     display: flex;
     gap: 4px;
-    margin: 0 16px 8px;
+    width: auto !important;
+    box-sizing: border-box;
+    margin: 0 16px 10px;
     padding: 0 0 12px;
     border-bottom: 1px solid rgba(128, 128, 128, 0.14);
   }
@@ -487,12 +442,18 @@ html.mui-scroll-lock body {
 /* ---------- 9. Small Phones Card Spacing (<= 480px) ---------- */
 
 @media (max-width: 480px) {
+  #content-inner.layout {
+    padding: 16px 10px;
+    box-sizing: border-box;
+  }
+
   #post,
   #archive,
   #page:not(.nc) {
-    margin-left: 8px;
-    margin-right: 8px;
+    margin-left: 0;
+    margin-right: 0;
     padding: 20px 16px;
+    box-sizing: border-box;
   }
 
   #content-inner {

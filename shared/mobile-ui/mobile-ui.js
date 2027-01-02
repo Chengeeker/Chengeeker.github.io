@@ -415,29 +415,6 @@
     };
   }
 
-  function ensureDrawerHeader() {
-    const { drawer } = getSidebarEls();
-    if (!drawer || drawer.querySelector('.mui-drawer-header')) return;
-
-    const header = document.createElement('div');
-    header.className = 'mui-drawer-header';
-
-    const hint = document.createElement('span');
-    hint.className = 'mui-drawer-hint';
-    hint.textContent = '右滑关闭';
-
-    const closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.className = 'mui-drawer-close';
-    closeBtn.setAttribute('aria-label', '关闭侧边栏');
-    closeBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-    closeBtn.addEventListener('click', () => closeSidebar());
-
-    header.appendChild(hint);
-    header.appendChild(closeBtn);
-    drawer.insertBefore(header, drawer.firstChild);
-  }
-
   function markActiveSidebarLink() {
     const { drawer } = getSidebarEls();
     if (!drawer) return;
@@ -473,7 +450,6 @@
   function openSidebar() {
     const { drawer, mask, toggle } = getSidebarEls();
     if (!drawer || !mask) return;
-    ensureDrawerHeader();
     clearDragStyles(drawer, mask);
 
     sidebarOpen = true;
@@ -811,7 +787,6 @@
   function init() {
     document.documentElement.classList.add('mui-ready');
 
-    ensureDrawerHeader();
     markActiveSidebarLink();
     bindGlobalClicks();
     bindSwipeGesture();
