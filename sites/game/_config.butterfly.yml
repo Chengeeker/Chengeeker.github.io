@@ -502,7 +502,7 @@ search:
   # Local Search
   local_search:
     # Preload the search data when the page loads.
-    preload: true
+    preload: false
     # Show top n results per article, show all results by setting to -1
     top_n_per_article: 1
     # Unescape html strings to the readable one.
@@ -1081,12 +1081,12 @@ inject:
     - '<link rel="preload" as="image" href="https://img.infinitycm.top/file/20260207141026460.webp">'
     - '<link rel="stylesheet" href="/game/css/game-link-icons.css">'
     # Standalone LucentUI Liquid Glass (shared module, subpath-prefixed for /game/)
-    - '<link rel="stylesheet" href="/game/butterfly-glass/css/glass-customizer.css?v=2">'
-    - '<link rel="stylesheet" href="/game/mobile-ui/mobile-ui.css?v=3">'
+    - '<link rel="stylesheet" href="/game/butterfly-glass/css/glass-customizer.css">'
+
 
   bottom:
-    - '<script src="/game/butterfly-glass/js/glass-customizer.js?v=2"></script>'
-    - '<script src="/game/mobile-ui/mobile-ui.js?v=2" defer></script>'
+    - '<script src="/game/butterfly-glass/js/glass-customizer.js"></script>'
+
 
 
 
@@ -1159,3 +1159,12 @@ CDN:
     # valine:
     # waline_css:
     # waline_js:
+
+# --------------------------------------
+# Custom Enhancements (Chengeeker/hexo-theme-butterfly)
+# --------------------------------------
+seamless_wallpaper: false
+apps_center:
+  enable: false
+mobile_ui:
+  enable: true

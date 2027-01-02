@@ -91,8 +91,8 @@ pagination_dir: page
 include: null
 exclude: null
 ignore:
-  - New-Aplayer/node_modules/**
-  - source/New-Aplayer/node_modules/**
+  - New-Aplayer/**
+  - source/New-Aplayer/**
 
 # Extensions
 ## Plugins: https://hexo.io/plugins/

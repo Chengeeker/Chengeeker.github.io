@@ -13,9 +13,6 @@
 /butterfly-glass/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
-/mobile-ui/*
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
-
 /img/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
@@ -29,9 +26,6 @@
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /game/butterfly-glass/*
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
-
-/game/mobile-ui/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /game/img/*

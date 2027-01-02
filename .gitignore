@@ -22,7 +22,6 @@ _multiconfig.yml
 
 # Build-time synced copies from shared/ (edit shared/ instead)
 sites/*/source/butterfly-glass/
-sites/*/source/mobile-ui/
 sites/*/source/workbox-refresh-once.js
 
 # Local databases & editor files
