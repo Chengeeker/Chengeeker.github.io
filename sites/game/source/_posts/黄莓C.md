@@ -6,7 +6,7 @@ updated: 2026-11-02
 categories:
   - 游戏
 tags:
-  - 互动影游
+  - 恋爱模拟
 cover: https://img.infinitycm.top/file/header(18).webp
 ---
 

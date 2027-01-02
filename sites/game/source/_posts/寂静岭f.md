@@ -6,7 +6,7 @@ updated: 2026-06-28
 categories:
   - 游戏
 tags:
-  - PC大作
+  - 恐怖悬疑
 cover: https://img.infinitycm.top/file/header(5).webp
 ---
 
